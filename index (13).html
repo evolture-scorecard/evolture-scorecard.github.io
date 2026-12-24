@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evolture Scorecard</title>
+<meta name="claude:search" content="A recruiting scorecard tool with two sides. The candidate records or uploads a voice story and AI turns it into STAR answers to each competency question, plus ten motivation ratings. The recruiter uploads a client meeting recording and a job description file or page, AI builds the role profile with competencies, anchored 1 to 5 rubric and interview questions, then AI scores candidates and the recruiter overrides any score by hand. Russian interface, black, white, concrete grey and safety yellow; also called a candidate assessment, hiring rubric or talent scorecard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f1f1ee);--mute:light-dark(#5c5c58,#a9a9a3);--plane:light-dark(#d8d8d4,#2b2b29);--soft:light-dark(#f1f1ee,#232322);--line:light-dark(#c9c9c4,#3a3a37);--acc:#ffe600;--accInk:#111;--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:600}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);padding:0 16px;font-weight:600}
+button.pri{background:var(--ink);color:var(--bg)}button.acc{background:var(--acc);color:var(--accInk);border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=text],input[type=email],input[type=url],input[type=password],textarea,select{width:100%;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+textarea{resize:vertical;min-height:84px}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--ink);color:var(--bg)}
+.top .in{max-width:1180px;margin:auto;padding:22px 20px 26px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between}
+.brand{font-weight:700}.brand span{background:var(--acc);color:var(--accInk);padding:0 6px;margin-right:6px;border-radius:4px}
+.top h1{font-size:clamp(30px,5vw,48px);margin-top:14px}
+.top p{margin:6px 0 0;color:light-dark(#c9c9c4,#a9a9a3)}
+.tag{font-size:13px;color:#ddd;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.tag button{min-height:36px;font-size:13px;padding:0 12px;border-color:#666;background:none;color:#eee}
+.tag button.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.tag select{width:auto;min-height:36px;padding:4px 8px;font-size:13px;background:#222;color:#eee;border-color:#666}
+</style>
+<header class="top"><div class="in">
+  <div><div class="brand"><span>E</span>Evolture Partners</div><h1 id="hTitle">Скоркард кандидата</h1><p id="hSub">Загрузка…</p></div>
+  <div class="tag" id="modeTag"></div>
+</div></header>
+
+<style>
+.wrap{max-width:1180px;margin:auto;padding:0 20px 80px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);gap:16px}}
+.side{position:sticky;top:0;align-self:start;padding-top:28px;display:flex;flex-direction:column;gap:4px;max-height:100vh;overflow:auto}
+@media(max-width:820px){.side{position:static;flex-direction:row;overflow-x:auto;padding-top:16px;max-height:none}}
+.side button{border:0;text-align:left;display:flex;gap:10px;align-items:center;background:none;font-weight:500;padding:6px 10px;flex:none;height:auto}
+.side b{min-width:28px;height:28px;border-radius:14px;display:grid;place-items:center;background:var(--plane);font-size:14px;flex:none;padding:0 4px}
+.side .on{background:var(--soft)}.side .on b{background:var(--acc);color:var(--accInk)}.side .ok b{background:var(--ink);color:var(--bg)}
+.side small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.side .tabs{display:flex;gap:4px;background:var(--plane);border-radius:12px;padding:4px;margin-bottom:10px}
+.side .tabs button{flex:1;justify-content:center;font-weight:600}.side .tabs .on{background:var(--bg)}
+main{padding-top:28px}
+.big{font-size:clamp(28px,4vw,40px)}
+.lead{font-size:18px;max-width:64ch;color:var(--mute);margin:10px 0 24px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:20px;border-top:1.5px solid var(--line)}
+.req{color:var(--bad)}.note{font-size:13px;color:var(--mute)}
+</style>
+<div class="wrap"><nav class="side" id="side" aria-label="Навигация"></nav><main id="app" aria-live="polite"></main></div>
+
+<style>
+.hero{background:var(--ink);color:var(--bg);border-radius:18px;padding:22px;margin:8px 0 18px}
+.hero h3{font-size:24px}.hero p{color:light-dark(#c9c9c4,#a9a9a3);margin:6px 0 12px}
+.hero ol{margin:0 0 14px;padding-left:22px;font-size:15px;color:light-dark(#e8e8e4,#cfcfca)}.hero li{margin:3px 0}
+.hero textarea{background:var(--bg);color:var(--ink);min-height:120px}
+.hero button{border-color:#888;background:none;color:inherit}.hero .acc{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.hero .mic{background:var(--acc);color:var(--accInk);border-color:var(--acc);font-size:18px;min-height:56px;padding:0 24px}
+.hero .mic.rec,.mic.rec{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+.file{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:44px;border:1.5px dashed currentColor;border-radius:10px;padding:0 16px;font-weight:600;cursor:pointer}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.file:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.prog{font-size:14px;margin-top:8px}
+.grp{margin:36px 0 10px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.grp h2{font-size:24px}.grp span{color:var(--mute);font-size:14px}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.card.done{border-color:var(--ink)}
+.card h3{font-size:20px;display:flex;justify-content:space-between;gap:10px;align-items:start}
+.pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--plane);white-space:nowrap}
+.card.done .pill{background:var(--acc);color:var(--accInk)}
+.desc{color:var(--mute);margin:6px 0 12px;font-size:15px}
+.probe{font-size:17px;font-weight:500;border-left:4px solid var(--ink);padding:2px 0 2px 12px;margin:4px 0 14px}
+details{margin:8px 0;font-size:14px}summary{cursor:pointer;font-weight:600;min-height:32px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.ev{background:var(--soft);border-radius:12px;padding:14px;margin-top:12px}
+.ev .h{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px;margin-bottom:8px}
+.ev .h button{min-width:44px;padding:0;border-color:var(--line)}
+.star{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.star{grid-template-columns:minmax(0,1fr)}}
+.star textarea{min-height:64px;font-size:15px}.star label{font-size:12px;color:var(--mute)}
+.tips{margin-top:12px;border-left:4px solid var(--acc);padding:8px 12px;background:light-dark(#fffbe0,#2c2a14);border-radius:0 10px 10px 0;font-size:15px}.tips b{display:block;font-size:13px}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s .8s linear infinite;vertical-align:-3px}@keyframes s{to{transform:rotate(360deg)}}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:6px;max-width:320px}
+.scale button{padding:0;border-color:var(--line);position:relative}.scale .on{background:var(--acc);color:var(--accInk);border-color:var(--ink)}
+.scale .ai::after{content:"ИИ";position:absolute;top:-8px;right:-4px;font-size:10px;background:var(--ink);color:var(--bg);border-radius:6px;padding:0 4px;line-height:16px}
+.dim{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:8px 24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.dim{grid-template-columns:minmax(0,1fr)}}
+.dim h3{font-size:17px}.dim p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.sum{border-top:1.5px solid var(--line);padding:14px 0}.sum h3{font-size:16px}.sum ul{margin:4px 0 0;padding-left:20px;font-size:15px}
+.chk{display:flex;gap:12px;align-items:start;font-weight:500;font-size:15px;margin-top:20px}.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+</style>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 8px}
+.kpi{background:var(--soft);border-radius:12px;padding:12px 16px}.kpi b{display:block;font-size:34px;line-height:1.1}.kpi span{font-size:13px;color:var(--mute)}
+.kpi.f{background:var(--acc);color:var(--accInk)}.kpi.f span{color:#333}
+.crit{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px 24px}
+@media(max-width:900px){.crit{grid-template-columns:minmax(0,1fr)}}
+.crit.edited{border-color:var(--ink);box-shadow:inset 4px 0 0 var(--acc)}
+.crit h3{font-size:18px}
+.ailine{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 4px;font-size:14px}
+.badge{background:var(--ink);color:var(--bg);border-radius:8px;padding:2px 9px;font-weight:700}
+.axes{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;margin-top:6px}.axes span{padding:2px 8px;border-radius:999px;background:var(--plane)}.axes .y{background:var(--ink);color:var(--bg)}
+.evl{font-size:14px;margin:6px 0 0;padding-left:18px}.evl li{margin:4px 0}
+.ctrl label{font-size:12px;color:var(--mute);margin:10px 0 4px}.ctrl input{font-size:15px;padding:8px 10px}
+.subr{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px;align-items:center;margin-top:6px;font-size:14px}
+.subr .scale{grid-template-columns:repeat(5,minmax(36px,1fr))}.subr .scale button{min-height:36px}
+.mot{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px}
+.mot div{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.src{border:1.5px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.src h3{font-size:19px;margin-bottom:4px}
+.ed{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:grid;gap:8px}
+.ed .hd{display:flex;gap:8px;align-items:center}.ed .hd input{font-weight:600}.ed .hd button{flex:none;min-width:44px;padding:0;border-color:var(--line)}
+.ed textarea{min-height:56px;font-size:15px}.ed label{font-size:12px;color:var(--mute);margin:0}
+.anc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media(max-width:700px){.anc{grid-template-columns:minmax(0,1fr)}}
+.subed{margin-left:14px;padding-left:12px;border-left:3px solid var(--plane);display:grid;gap:6px}
+.gaps{background:light-dark(#fffbe0,#2c2a14);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:12px 16px;margin:12px 0}
+.gaps ul{margin:6px 0 0;padding-left:20px}
+.link{background:var(--soft);border-radius:10px;padding:10px 12px;font-family:ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere}
+button.lnk{border:0;background:none;padding:0;min-height:32px;text-decoration:underline;text-underline-offset:3px;font-weight:600;text-align:left}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;border-bottom:1.5px solid var(--ink);padding:8px}
+.tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.cmp td.sc{text-align:center;font-weight:700}.cmp .s1{background:light-dark(#f3d6d3,#4a2422)}.cmp .s2{background:light-dark(#f7e6cf,#47371f)}.cmp .s3{background:var(--soft)}.cmp .s4{background:light-dark(#fff6a8,#4a4416)}.cmp .s5{background:var(--acc);color:var(--accInk)}
+.cmp .gr td{font-weight:700;background:var(--plane)}.cmp .tot td{font-weight:600;border-top:1.5px solid var(--ink)}
+.mbar{display:inline-block;width:80px;height:8px;background:var(--plane);border-radius:4px;vertical-align:middle;overflow:hidden}.mbar i{display:block;height:100%;background:var(--ink)}
+.mrows{display:grid;gap:4px;margin-top:12px}.mrows div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;border-bottom:1px solid var(--line);padding:4px 0}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;max-width:min(560px,92vw);display:none;z-index:9}
+</style>
+<div id="toast" role="status"></div>
+
+<script>
+{
+/* ===== CONFIG: вставьте URL веб-приложения Apps Script после установки ===== */
+const CONFIG = { SUPABASE_URL: 'https://ysvyirxpdgjamkiqxmvm.supabase.co', SUPABASE_ANON_KEY: 'sb_publishable_nZFNdO30wwOZRjBOYlRJ_g_pJRDFs9v', OUT_LANG: 'Russian', CHUNK_SEC: 480 };
+const SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+
+const NW_ROLE = {"id": "NW-PS", "scenario": "role", "company": "National Wire", "position": "Супервайзер производства", "groups": [{"name": "Технический опыт", "items": [{"id": "prod_admin", "name": "Управление производством и пропускная способность", "desc": "Руководит ежедневным крупносерийным производством, стабильно выполняет план, оптимизирует мощности и распределение персонала, минимизирует незапланированные простои.", "probe": "Расскажите о месяце, когда вы не успевали выполнить производственный план. Что вы сделали и каким был результат?", "a": {"1": "Не руководил производственным участком или не может описать цели и как их достигал.", "3": "Вёл смену или линию, выполнял план в большинстве недель, управлял персоналом и простоями реактивно.", "5": "Отвечал за несколько линий или смен с большим объёмом, устойчиво выполнял план на основе данных, сократил простои через планирование и решения по мощностям, его подход переняли другие."}}, {"id": "process", "name": "Экспертиза в процессах (волочение проволоки, сетка, резка)", "desc": "Эксперт в волочении проволоки, сварке сетки и резке; повышает эффективность и качество через практическую оптимизацию процессов и упреждающее устранение неисправностей критичного оборудования.", "probe": "Опишите самую сложную проблему с оборудованием или качеством, которую вы решили в волочении, сварке или резке. Как вы нашли причину?", "a": {"1": "Нет прямого опыта в этих процессах или только теоретические знания.", "3": "Работал с одним-двумя процессами, понимает параметры, решает типовые проблемы с помощью ремонтной службы или инженеров.", "5": "Глубокая экспертиза во всех трёх процессах или исключительная в двух, быстро находит первопричины, улучшил выход годного или качество через изменения процесса, обучает других."}}, {"id": "lean", "name": "Бережливое производство, непрерывные улучшения и стандартизация", "desc": "Применяет Lean-методы (5S, Kaizen, A3), чтобы сокращать потери, упрощать процессы и закреплять стандарты лучших практик.", "probe": "Приведите пример улучшения, которое вы провели от постановки проблемы до устойчивого результата. Откуда вы знаете, что оно держалось и через полгода?", "a": {"1": "Знает термины, но нет примеров применения.", "3": "Участвовал или руководил отдельными Kaizen- или 5S-мероприятиями с задокументированными результатами, стандарты частично поддерживаются.", "5": "Внедрял Lean на нескольких линиях, результаты измерялись и подтверждались аудитами, стандарты работы переняли другие, сформировал в команде привычку к улучшениям."}}, {"id": "systems", "name": "Системы, ERP и операционный контроль", "desc": "Использует ERP и операционные метрики для прозрачности в реальном времени, точной отчётности и решений на основе данных.", "probe": "Расскажите о случае, когда данные показали то, чего не видели на производстве. Какое решение вы приняли?", "a": {"1": "Опирается на бумажную или устную отчётность, почти не использует системы.", "3": "Ежедневно использует ERP для отчётности, читает стандартные KPI и действует по ним, когда просят.", "5": "Проактивно принимает решения на основе данных, устранил пробелы или ошибки в отчётности, создал или улучшил дашборды и контроль, команда доверяет цифрам."}}, {"id": "cost", "name": "Управление затратами и бюджетом", "desc": "Оптимизирует затраты, ведёт операционный бюджет и управляет жизненным циклом оснастки, чтобы повышать эффективность, сокращать потери и поддерживать надёжность оборудования.", "probe": "Опишите снижение затрат, которого вы добились. Какой была исходная точка, что вы изменили и какой была экономия?", "a": {"1": "Никогда не владел бюджетом или целевыми затратами и не отслеживал их.", "3": "Управляет бюджетом или KPI затрат в рамках лимитов, понимает основные драйверы затрат, отчитывается об отклонениях.", "5": "Владел значительным бюджетом, добился подтверждённой экономии, управлял ресурсом оснастки на основе данных, балансировал затраты с надёжностью и качеством."}}]}, {"name": "Неявные знания", "items": [{"id": "hands_on", "name": "Практическое операционное управление", "desc": "Постоянно присутствует на производстве, устраняет узкие места, координирует несколько линий одновременно и расставляет приоритеты по ключевым целям.", "probe": "Опишите смену, когда одновременно пошли не так три вещи. Чем вы занялись в первую очередь и почему?", "a": {"1": "В основном в офисе или действует реактивно, не может объяснить, как расставляет приоритеты.", "3": "Присутствует на производстве, справляется с одной-двумя проблемами одновременно, хорошо расставляет приоритеты в обычных условиях.", "5": "Ведёт несколько линий одновременно под давлением, предвидит узкие места до остановки производства, имеет чёткую логику приоритетов, в кризис на него ориентируется весь цех."}}, {"id": "tooling", "name": "Оснастка, наладка и техническое суждение", "desc": "Обеспечивает оптимальную наладку оснастки, находит первопричины отказов и вместе с ремонтной службой предотвращает их повторение.", "probe": "Расскажите об отказе, который повторялся снова и снова. Как вы окончательно его устранили?", "a": {"1": "Устраняет симптомы, повторные отказы — обычное дело, мало взаимодействует с ремонтной службой.", "3": "Правильно налаживает, находит первопричину типовых отказов, хорошо работает с ремонтной службой, когда возникают проблемы.", "5": "Использует структурные методы анализа причин, вместе с ремонтной службой устранил повторяющиеся отказы, стандарты наладки сократили время переналадки или брак, коллеги доверяют его суждению."}}]}, {"name": "Лидерство", "items": [{"id": "leadership", "name": "Мотивирующее лидерство и развитие людей", "desc": "Сочетает совместную работу с решительными действиями под давлением. Укрепляет ответственность и результативность команды.", "probe": "Расскажите об операторе, которого вы «вытянули», и об операторе, с которым пришлось расстаться. Что вы делали в каждом случае?", "a": {"1": "Только директивный стиль или избегает трудных разговоров, нет примеров развития людей.", "3": "Нормально руководит командой, требует ответственности, немного коучит, может назвать одного-двух человек, которых развил.", "5": "Руководит и через сотрудничество, и через твёрдые решения, вырастил людей, которые теперь сами руководят, улучшил результаты команды на основе данных, решает конфликты прямо и справедливо."}}]}, {"name": "Культура", "items": [{"id": "values", "name": "Ценности и поведение NW", "desc": "Каждая ценность оценивается отдельно, в ячейку идёт среднее.", "probe": "Расскажите о случае, когда поступить правильно вам чего-то стоило. Что вы сделали?", "sub": [{"id": "integrity", "name": "Честность", "desc": "Эффективно коммуницирует, сообщает о проблемах и прогрессе.", "a": {"1": "Скрывает или затягивает плохие новости.", "3": "Сообщает о проблемах, когда спрашивают.", "5": "Эскалирует рано, включая свои ошибки, коммуникация ясная и своевременная."}}, {"id": "responsibility", "name": "Ответственность", "desc": "Отслеживает производственные данные, чтобы на них можно было опираться в решениях.", "a": {"1": "Винит внешние факторы, слабая дисциплина данных.", "3": "Точно отслеживает свой участок и отчитывается по нему.", "5": "Отвечает за результат, данные надёжны, другие на них опираются."}}, {"id": "determination", "name": "Целеустремлённость", "desc": "Двигает улучшения, устраняет узкие места, держит высокие стандарты.", "a": {"1": "Сдаётся или соглашается на обходные решения.", "3": "Настойчиво работает над поставленными задачами.", "5": "Доводит проблемы до решения, поднимает стандарты, не мирится с повторяющимися проблемами."}}, {"id": "empathy", "name": "Эмпатия", "desc": "Наставляет операторов и при этом требует с них результат.", "a": {"1": "Безразличен или только наказывает.", "3": "Уважителен и доступен, но требовательность иногда мягкая.", "5": "Знает своих людей, наставляет с заботой и держит высокую планку, не теряя доверия."}}]}]}]};
+const SAMPLES = [];
+const MAPPING_ROLE = { id: 'MAP', scenario: 'mapping', company: '', position: 'Карта профессионального опыта', groups: [{ name: 'Области экспертизы', items: [] }] };
+const GENERAL = { '1': 'Нет доказательств. Ничего не показано, или факты противоречат критерию.', '2': 'Частично. Участвовал, но не руководил, нет измеримого результата.', '3': 'Соответствует роли. Руководил в обычном масштабе, выполнял цели, в чём-то нуждался в поддержке.', '4': 'Сильно. Делает это стабильно, с измеримыми результатами выше базового уровня.', '5': 'Исключительно. Мастерство в большем масштабе или сложности, создал системы, которыми пользуются другие, может обучать.' };
+const AXES = [['scope', 'Масштаб'], ['ownership', 'Лидерство'], ['result', 'Измеримый результат'], ['repeatability', 'Устойчивость']];
+const DIMS = [
+  ['work_centricity','Работа в центре жизни','Насколько моя идентичность и смысл жизни связаны с работой?'],
+  ['financial','Финансовая ориентация','Насколько уровень дохода влияет на моё счастье?'],
+  ['future','Ориентация на будущее','Я вкладываюсь в лучшее будущее или живу сегодняшним днём?'],
+  ['status','Ориентация на статус','Насколько мне важно, чтобы другие видели меня успешным?'],
+  ['risk','Готовность к риску','Готов ли я рисковать ради улучшения жизни, даже если могу оказаться в худшем положении?'],
+  ['variety','Разнообразие','Я предпочитаю перемены или предсказуемость?'],
+  ['autonomy','Автономия','Насколько мне важно самому контролировать свою работу?'],
+  ['camaraderie','Командность','Работа для меня — это в первую очередь индивидуальные или командные усилия?'],
+  ['mastery','Мастерство','Насколько меня радует сам процесс совершенствования в своём деле?'],
+  ['self_transcendence','Вклад в общество','Насколько мне важно положительно влиять на общество?']];
+const HP = [['influence', 'Влияние и вдохновляющее лидерство'], ['rapport', 'Контакт и коммуникация'], ['resilience', 'Темперамент, устойчивость и эмоциональная зрелость'],
+  ['mindset', 'Мышление: рост, изменения, качество и улучшения'], ['ambition', 'Амбиции, увлечённость и энергия'], ['commitment', 'Приверженность и профессиональная ясность']];
+const RC = [['moment', 'Текущий профессиональный момент'], ['interest', 'Интерес к возможности'], ['comp', 'Соответствие по компенсации']];
+const STEPS = ['О вас', 'Ваш опыт', 'Мотивация', 'Проверка и отправка'];
+const defaultProbe = 'Опишите своё самое сильное достижение в этой области: ситуацию, вашу задачу, что лично вы сделали и измеримый результат.';
+const blank = () => ({ step: 0, p: { name: '', title: '', company: '', email: '', linkedin: '' }, a: {}, custom: [], story: '', cv: '', cvName: '', r: { moment: '', interest: 0, comp: '', notice: '' }, m: {}, consent: false, done: '' });
+
+let ROLES = [NW_ROLE], role = NW_ROLE, S = blank(), dict = null, sample = null, rec = null, busy = {}, prog = {};
+let view = location.hash === '#recruiter' ? 'recruiter' : 'candidate';
+let R = { page: 'home', vacId: '', vacTab: 'cands', subs: JSON.parse(JSON.stringify(SAMPLES)), sel: SAMPLES[0]?.id || '', token: '', loaded: false, dirty: false };
+let I = { selRole: '', company: '', position: '', scenario: 'role', transcript: '', vacancy: '', url: '', audioName: '', docName: '', out: null, savedId: '' };
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const groups = () => role.scenario === 'mapping' ? [{ name: 'Области экспертизы', items: S.custom }] : role.groups;
+const allItems = () => groups().flatMap(g => g.items);
+const A = id => S.a[id] || (S.a[id] = { raw: '', ev: [], tips: [] });
+const isDone = it => A(it.id).ev.length > 0;
+const live = () => !!CONFIG.SUPABASE_URL;
+let sb = null, session = null, A_MODE = { vid: new URLSearchParams(location.search).get('v') || '', auth: 'in', email: '', pass: '', msg: '' };
+const canRecord = () => !!dict || (live() && !!window.MediaRecorder && !!navigator.mediaDevices?.getUserMedia);
+const aiOK = () => live() || !!sample;
+const store = { get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return n + ' ' + (m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c); };
+
+function toast(m, ms = 5000) { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', ms); }
+function setProg(k, txt) { prog[k] = txt; const el = document.getElementById('prog-' + k); if (el) el.textContent = txt || ''; }
+
+/* ================= Промпты ИИ (дублируются в Code.gs) ================= */
+const RUBRIC = `Behaviorally anchored scale:
+1 No evidence: nothing shown, or the evidence contradicts the criterion. 2 Partial: participated, did not lead, no measurable result. 3 Meets the role: led at normal scale, hit targets, needed support in some areas. 4 Strong: does it consistently, measurable results above baseline. 5 Exceptional: mastery at larger scale or complexity, built systems others use, can teach it.
+Scores 2 and 4 are for evidence between two anchors.
+Four axes: scope (scale: lines, shifts, people, volume), ownership (led vs participated), result (a number: OEE, downtime, scrap, cost, safety, attendance), repeatability (sustained over time, taught to others). A 5 requires evidence on at least three of the four axes. If no evidence can be cited, the score is 1, never a gut feeling.`;
+const anchorsTxt = i => i.sub ? i.sub.map(s => `    ${s.name} (${s.desc}) 1: ${s.a['1']} 3: ${s.a['3']} 5: ${s.a['5']}`).join('\n') : (i.a ? `    1: ${i.a['1']}\n    3: ${i.a['3']}\n    5: ${i.a['5']}` : '    (use the general scale)');
+const roleLine = r => r.scenario === 'mapping' ? 'a professional experience mapping (no specific job)' : `the role "${r.position}" at ${r.company}`;
+const LANGLINE = () => `Write all output text in ${CONFIG.OUT_LANG}.`;
+
+function draftPrompt(r, items, text) {
+  return `You help a candidate write evidence for a recruiter's scorecard for ${roleLine(r)}. Do NOT score anything. ${LANGLINE()}
+The candidate described their experience below (spoken or typed, any language, possibly informal, may answer several questions at once).
+Questions (criteria):
+${items.map(i => `- id: ${i.id}\n  name: ${i.name}\n  what it measures: ${i.desc || ''}\n  question: ${i.probe || defaultProbe}`).join('\n')}
+
+Distribute what the candidate said across the criteria. For each criterion id return:
+- evidence: 1 to 3 STAR examples (situation, task, action = what they personally did, result = with numbers). Use only facts the candidate said; never invent numbers, employers, tools or results; keep every number and unit exactly. "" for anything not mentioned. Empty list if nothing relevant was said.
+- source: the candidate's own words related to this criterion, verbatim, in their original language.
+- tips: up to 2 short questions asking for the detail that would make the evidence stronger: scale (lines, shifts, people, volume), whether they led it, a number, whether it was sustained or taught to others. If nothing relevant was said, one tip that restates the question simply.
+Return JSON only: {"blocks":[{"id":"","source":"","evidence":[{"situation":"","task":"","action":"","result":""}],"tips":[]}]}
+
+Candidate's words:
+"""${text}"""`;
+}
+
+function scorePrompt(r, sub) {
+  return `You are a calibrated assessor applying a recruiter's rubric for ${roleLine(r)}. Score only from the evidence below. ${LANGLINE()}
+${RUBRIC}
+
+Criteria and the candidate's evidence:
+${critList(r).map(i => { const a = sub.answers.find(x => x.id === i.id) || {}; return `- id: ${i.id}\n  name: ${i.name}\n  what it measures: ${i.desc || ''}\n  anchors:\n${anchorsTxt(i)}\n  candidate answer: ${a.answer || '(none)'}\n  STAR evidence: ${JSON.stringify(a.evidence || [])}`; }).join('\n')}
+
+For each criterion return: score 1-5; title (2-6 words naming the level); axes met (true/false each); justification (one line citing the evidence). For a criterion with sub-values also return subScores {sub-value id: 1-5} and set score to their average rounded to one decimal.
+Return JSON only: {"scores":[{"id":"","score":1,"title":"","axes":{"scope":false,"ownership":false,"result":false,"repeatability":false},"justification":"","subScores":{}}]}`;
+}
+
+function intakePrompt(d) {
+  const ex = NW_ROLE.groups[0].items[0];
+  return `You are an expert recruiter's assistant. Build the scorecard profile of a position from the client meeting and the job description. ${LANGLINE()}
+Company: ${d.company || '(not given)'}
+Position: ${d.position || '(not given)'}
+Scenario: ${d.scenario === 'discovery' ? 'ROLE DISCOVERY — the position is still being defined; infer the key responsibilities, experience, competencies and expected outcomes from the conversation and flag everything that needs confirmation' : 'DEFINED POSITION — assess against the stated requirements'}.
+
+Structure (keep these 4 groups, names translated): Technical Experience (4-6 criteria), Tacit Knowledge (2-3), Leadership (1-2), Culture (exactly 1 criterion "Values / Behaviors" with 3-5 sub-values taken from the values or behaviors the client named; if none were named, propose typical ones and add a gap).
+For each criterion: id (short snake_case latin), name, desc (1-2 sentences: what the company looks for, written like "Leads daily high-volume operations…"), probe (one behavioral STAR interview question), a (behavioral anchors for 1, 3 and 5 built on four axes: scope, ownership, measurable result, repeatability). Each sub-value: id, name, desc, a.
+Example criterion in the expected style: ${JSON.stringify(ex)}
+
+Also return:
+- summary: 3-6 bullets — key responsibilities, must-have experience, expected results in the first 6-12 months, deal-breakers.
+- gaps: 3-8 questions the recruiter should clarify with the client (things missing or contradictory).
+- offer: what this company and role offer or demand on 10 motivation dimensions, 1-5, or 0 when the materials give no signal: work_centricity (how central and demanding the work is), financial (pay level vs market), future (growth and development path), status (title, prestige), risk (5 = high risk/instability, 1 = very stable), variety (5 = constant change, 1 = routine), autonomy, camaraderie (teamwork), mastery (depth of craft), self_transcendence (social impact).
+Use what the client said and what the job description states; never invent company facts (numbers, products, plants). Where you infer, keep it generic and add a gap.
+Return JSON only: {"company":"","position":"","summary":[],"gaps":[],"offer":{},"groups":[{"name":"","items":[{"id":"","name":"","desc":"","probe":"","a":{"1":"","3":"","5":""},"sub":[{"id":"","name":"","desc":"","a":{"1":"","3":"","5":""}}]}]}]}
+Omit "sub" for criteria without sub-values.
+
+Client meeting transcript:
+"""${d.transcript || '(none)'}"""
+
+Job description:
+"""${d.vacancy || '(none)'}"""`;
+}
+
+async function post(body) {
+  const h = { 'Content-Type': 'application/json', apikey: CONFIG.SUPABASE_ANON_KEY };
+  if (session?.access_token) h.Authorization = 'Bearer ' + session.access_token;
+  const r = await fetch(CONFIG.SUPABASE_URL + '/functions/v1/api', { method: 'POST', headers: h, body: JSON.stringify(body) });
+  const j = await r.json(); if (!j.ok) { const e = new Error(j.error || 'Ошибка сервера'); e.code = j.code; throw e; } return j;
+}
+const roleHead = r => ({ id: r.id, scenario: r.scenario, company: r.company, position: r.position });
+async function draftAI(items, text, cv = '') {
+  if (live()) return post({ action: 'draft', vacancyId: role.id, ids: items.map(i => i.id), items: role.scenario === 'mapping' ? S.custom : undefined, text, cv });
+  if (sample) return sample.json(draftPrompt(role, items, text + (cv ? '\n\nРезюме кандидата:\n' + cv : '')), { modelTier: 'default' });
+  throw new Error('ИИ ещё не подключён.');
+}
+
+/* ================= Аудио: расшифровка файлов и записей ================= */
+async function decode16k(blob) {
+  const AC = window.AudioContext || window.webkitAudioContext, ctx = new AC();
+  const src = await ctx.decodeAudioData(await blob.arrayBuffer()); ctx.close();
+  const sr = 16000, off = new OfflineAudioContext(1, Math.max(1, Math.ceil(src.duration * sr)), sr);
+  const n = off.createBufferSource(); n.buffer = src; n.connect(off.destination); n.start();
+  return (await off.startRendering()).getChannelData(0);
+}
+function wavB64(pcm) {
+  const sr = 16000, buf = new ArrayBuffer(44 + pcm.length * 2), v = new DataView(buf), w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + pcm.length * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, pcm.length * 2, true);
+  for (let i = 0; i < pcm.length; i++) { const x = Math.max(-1, Math.min(1, pcm[i])); v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true); }
+  return new Promise(res => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.readAsDataURL(new Blob([buf], { type: 'audio/wav' })); });
+}
+async function transcribe(blob, key) {
+  if (!live()) throw new Error('PREVIEW');
+  setProg(key, 'Читаю аудио…');
+  const pcm = await decode16k(blob), step = CONFIG.CHUNK_SEC * 16000, parts = Math.ceil(pcm.length / step), out = [];
+  for (let i = 0; i < parts; i++) {
+    setProg(key, `Расшифровка: часть ${i + 1} из ${parts}…`);
+    const r = await post({ action: 'transcribe', vacancyId: view === 'candidate' ? role.id : undefined, audio: { mimeType: 'audio/wav', data: await wavB64(pcm.subarray(i * step, (i + 1) * step)) } });
+    out.push(r.text || '');
+  }
+  setProg(key, ''); return out.join('\n');
+}
+const PREVIEW_AUDIO = 'В превью расшифровка аудиофайлов не работает: её делает Gemini на сервере Карен. После установки файл расшифруется автоматически. Сейчас можно записать голос кнопкой «Записать» или вставить текст.';
+
+/* ---------- Запись голосом ---------- */
+const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+function micUI() {
+  document.querySelectorAll('[data-act^="mic:"]').forEach(b => {
+    const on = rec && 'mic:' + rec.target === b.dataset.act;
+    b.classList.toggle('rec', !!on);
+    b.textContent = on ? '■ Остановить' + (rec.kind === 'media' ? ' ' + fmt(rec.sec || 0) : '') : b.dataset.label;
+    b.disabled = (!!rec && !on);
+  });
+}
+function textOf(t) { return t === 'story' ? S.story : t === 'transcript' ? I.transcript : A(t).raw; }
+function setText(t, v) { if (t === 'story') S.story = v; else if (t === 'transcript') I.transcript = v; else A(t).raw = v; const el = document.getElementById('raw-' + t); if (el) el.value = v; }
+const addText = (t, v) => v && setText(t, (textOf(t) ? textOf(t).trimEnd() + ' ' : '') + v);
+
+function mic(t) {
+  if (rec) { stopRec(); return; }
+  if (dict) {
+    rec = { target: t, kind: 'dict' }; micUI();
+    dict.start().catch(e => { rec = null; micUI(); toast(e?.code === 'not_granted' ? 'Доступ к микрофону запрещён — можно напечатать ответ.' : 'Не удалось включить микрофон. Попробуйте ещё раз.'); });
+    return;
+  }
+  if (live() && window.MediaRecorder) return startMedia(t);
+  toast(live() ? 'Этот браузер не умеет записывать звук. Загрузите аудиофайл или напечатайте ответ.' : 'Запись голосом в превью работает только в Chrome или Edge (или в приложении Claude для компьютера). Можно загрузить файл или напечатать текст.');
+}
+async function startMedia(t) {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true }), mr = new MediaRecorder(stream), chunks = [];
+    rec = { target: t, kind: 'media', mr, sec: 0 };
+    mr.ondataavailable = e => e.data.size && chunks.push(e.data);
+    mr.onstop = () => { stream.getTracks().forEach(x => x.stop()); afterAudio(t, new Blob(chunks, { type: mr.mimeType })); };
+    rec.timer = setInterval(() => { rec.sec++; micUI(); }, 1000);
+    mr.start(); micUI();
+  } catch (e) { rec = null; micUI(); toast('Микрофон заблокирован. Разрешите доступ в браузере или загрузите файл.'); }
+}
+function stopRec() {
+  if (!rec) return;
+  if (rec.kind === 'dict') { dict.stop().catch(() => {}); return; }
+  clearInterval(rec.timer); rec.mr.stop(); rec = null; micUI();
+}
+function afterSpeech(t) { if (t === 'transcript') return; if (textOf(t).trim()) structure(t); }
+async function afterAudio(t, blob) {
+  busy['a:' + t] = true; render();
+  try { addText(t, await transcribe(blob, t)); busy['a:' + t] = false; render(); afterSpeech(t); }
+  catch (e) { busy['a:' + t] = false; render(); toast(e.message === 'PREVIEW' ? PREVIEW_AUDIO : 'Не удалось расшифровать: ' + e.message); }
+}
+
+/* ---------- Документы вакансии ---------- */
+const loadScript = src => new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('библиотека не загрузилась')); document.head.appendChild(s); });
+async function docText(file) {
+  const n = file.name.toLowerCase();
+  if (n.endsWith('.pdf')) {
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+    const lib = window.pdfjsLib; lib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const pdf = await lib.getDocument({ data: await file.arrayBuffer() }).promise; const out = [];
+    for (let i = 1; i <= pdf.numPages; i++) out.push((await (await pdf.getPage(i)).getTextContent()).items.map(x => x.str).join(' '));
+    return out.join('\n\n');
+  }
+  if (n.endsWith('.docx')) { await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js'); return (await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() })).value; }
+  if (/\.(txt|md|csv|html?)$/.test(n)) return await file.text();
+  throw new Error('поддерживаются PDF, DOCX и TXT');
+}
+
+/* ================= Кандидат ================= */
+function applyDraft(r, ids, fillRaw) {
+  for (const b of (r.blocks || [])) {
+    if (!ids.includes(b.id)) continue;
+    const a = A(b.id);
+    a.ev = (b.evidence || []).filter(x => x.situation || x.task || x.action || x.result).map(x => ({ situation: x.situation || '', task: x.task || '', action: x.action || '', result: x.result || '' }));
+    a.tips = (b.tips || []).filter(Boolean).slice(0, 2);
+    if (fillRaw && b.source) a.raw = b.source;
+  }
+}
+async function structure(t) {
+  const story = t === 'story', items = story ? allItems() : allItems().filter(i => i.id === t), text = textOf(t), cv = story ? S.cv : '';
+  if (!items.length) return toast('Сначала добавьте хотя бы одну область экспертизы.');
+  if (!text.trim() && !cv.trim()) return toast('Сначала запишите рассказ, напечатайте ответ или загрузите резюме.');
+  if (!aiOK()) return toast('ИИ ещё не подключён — примеры можно добавить вручную.');
+  busy[t] = true; render();
+  try {
+    applyDraft(await draftAI(items, text, cv), items.map(i => i.id), story && !!text.trim());
+    if (story) { const n = items.filter(isDone).length; toast(`Готово: ответы разложены по вопросам (${n} из ${items.length}). Проверьте и дополните пустые.`); }
+  } catch (e) { toast('Не получилось обработать ответ: ' + e.message); }
+  busy[t] = false; render();
+  if (story) document.getElementById('cards')?.scrollIntoView({ behavior: 'smooth' });
+}
+
+async function readCv(file) {
+  busy.cv = true; render();
+  try {
+    const text = (await docText(file)).trim();
+    if (text.length < 40) throw new Error('в файле почти нет текста (возможно, это скан). Вставьте текст резюме вручную');
+    S.cv = text; S.cvName = file.name;
+    await useCv();
+  } catch (e) { toast('Не удалось прочитать резюме: ' + e.message); }
+  busy.cv = false; render();
+}
+async function useCv() {
+  if (!S.cv.trim()) return;
+  let n = 0;
+  if (live()) {
+    try {
+      const r = await post({ action: 'cv', vacancyId: role.id, text: S.cv });
+      for (const k of ['name', 'email', 'title', 'company', 'linkedin']) if (r[k] && !S.p[k].trim()) { S.p[k] = String(r[k]); n++; }
+      if (role.scenario === 'mapping' && !S.custom.length) (r.areas || []).slice(0, 6).forEach((a, i) => a.name && S.custom.push({ id: 'area_' + Date.now().toString(36) + i, name: String(a.name), desc: String(a.desc || '') }));
+    } catch (e) { toast('Резюме сохранено, но автозаполнение не сработало: ' + e.message); return; }
+  }
+  toast(`Резюме загружено${n ? `: заполнено полей — ${n}` : ''}. ${allItems().length ? 'Раскладываю опыт из резюме по вопросам…' : 'Добавьте области экспертизы, и ИИ разложит опыт по ним.'}`);
+  if (allItems().length && aiOK()) await structure('story');
+}
+const cvBox = () => `<div class="card cvbox"><h3>📄 Резюме (CV)${S.cvName ? `<span class="pill">${esc(S.cvName)}</span>` : S.cv ? '<span class="pill">текст вставлен</span>' : ''}</h3>
+  <p class="desc">Загрузите резюме — ИИ заполнит ваши данные и подтянет опыт из него в ответы. Потом можно дополнить голосом.</p>
+  <div class="row">${busy.cv ? '<span class="spin"></span> Читаю резюме…' : fileBtnLight('cv', S.cv ? '↻ Загрузить другое резюме' : '⬆ Загрузить резюме (PDF, DOCX)', '.pdf,.docx,.txt')}</div>
+  <details ${S.cv && !S.cvName ? 'open' : ''}><summary>…или вставьте текст резюме</summary><textarea id="raw-cv" data-f="cv" placeholder="Скопируйте сюда текст резюме или профиля LinkedIn">${esc(S.cv)}</textarea>
+  <div class="row"><button class="acc" data-act="usecv" ${busy.cv || busy.story ? 'disabled' : ''}>✦ Подтянуть данные из резюме</button></div></details></div>`;
+const fileBtnLight = (t, label, accept) => `<label class="file light">${esc(label)}<input type="file" accept="${accept}" data-file="${t}"></label>`;
+
+const field = (k, l, type = 'text', req) => `<div><label for="f-${k}">${l}${req ? ' <span class="req">*</span>' : ''}</label><input id="f-${k}" type="${type}" data-f="p.${k}" value="${esc(S.p[k])}"></div>`;
+const scaleBtns = (act, cur, aiVal, anchors) => `<div class="scale" role="radiogroup">${[1, 2, 3, 4, 5].map(v => `<button role="radio" aria-checked="${cur === v}" class="${cur === v ? 'on' : ''} ${Math.round(aiVal) === v ? 'ai' : ''}" data-act="${act}:${v}" title="${esc((anchors && anchors[v]) || GENERAL[v])}">${v}</button>`).join('')}</div>`;
+const micBtn = (t, label) => `<button class="mic" data-act="mic:${t}" data-label="${esc(label)}">${esc(label)}</button>`;
+const fileBtn = (t, label, accept) => `<label class="file">${esc(label)}<input type="file" accept="${accept}" data-file="${t}"></label>`;
+
+function vAbout() {
+  const map = role.scenario === 'mapping';
+  return `<h2 class="big">${map ? 'Карта вашего профессионального опыта' : 'Расскажите о своём опыте'}</h2>
+  <p class="lead">${map ? 'Опишите свою экспертизу, достижения и сильные стороны — без привязки к вакансии.' : `${esc(role.company)} ищет: ${esc(role.position)}.`} Это займёт около 20 минут. Писать почти ничего не нужно: <b>расскажите голосом</b>, а ИИ сам разложит ваш рассказ по вопросам. Потом вы всё проверите и поправите.</p>
+  ${cvBox()}
+  <div class="grid2">${field('name', 'Имя и фамилия', 'text', 1)}${field('email', 'Email', 'email', 1)}${field('title', 'Текущая должность')}${field('company', 'Текущая компания')}${field('linkedin', 'Профиль LinkedIn (необязательно)', 'url')}</div>`;
+}
+
+function card(it) {
+  const a = A(it.id), b = busy[it.id] || busy['a:' + it.id];
+  return `<div class="card${isDone(it) ? ' done' : ''}">
+  <h3>${esc(it.name)}<span class="pill">${isDone(it) ? plural(a.ev.length, 'пример', 'примера', 'примеров') : 'Нет ответа'}</span></h3>
+  ${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ''}
+  ${it.sub ? `<p class="desc">${it.sub.map(s => `<b>${esc(s.name)}:</b> ${esc(s.desc)}`).join('<br>')}</p>` : ''}
+  <div class="probe">${esc(it.probe || defaultProbe)}</div>
+  <label for="raw-${it.id}">Ваш ответ своими словами</label>
+  <textarea id="raw-${it.id}" data-f="raw:${it.id}" placeholder="Можно дополнить голосом или текстом">${esc(a.raw)}</textarea>
+  <div class="row">${micBtn(it.id, '● Дополнить голосом')}
+    <button class="acc" data-act="struct:${it.id}" ${b ? 'disabled' : ''}>${b ? '<span class="spin"></span> Обрабатываю…' : '✦ Оформить по STAR'}</button>
+    <button data-act="add:${it.id}">+ Вручную</button>
+    ${role.scenario === 'mapping' ? `<button data-act="rmarea:${it.id}">Удалить область</button>` : ''}</div>
+  <div class="prog" id="prog-${it.id}">${esc(prog[it.id] || '')}</div>
+  ${a.ev.map((x, i) => `<div class="ev"><div class="h">Пример ${i + 1}<button data-act="del:${it.id}:${i}" aria-label="Удалить пример">✕</button></div>
+    <div class="star">${[['situation', 'Ситуация — контекст'], ['task', 'Задача — ваша ответственность'], ['action', 'Действия — что сделали лично вы'], ['result', 'Результат — измеримый итог']].map(([k, l]) => `<div><label for="${k}-${it.id}-${i}">${l}</label><textarea id="${k}-${it.id}-${i}" data-f="ev:${it.id}:${i}:${k}">${esc(x[k])}</textarea></div>`).join('')}</div></div>`).join('')}
+  ${a.tips.length ? `<div class="tips"><b>Чтобы ответ стал сильнее</b>${a.tips.map(esc).join('<br>')}</div>` : ''}
+  </div>`;
+}
+
+function vAch() {
+  const map = role.scenario === 'mapping', items = allItems(), b = busy.story || busy['a:story'];
+  return `<h2 class="big">Ваш опыт</h2>
+  ${map ? `<div class="card"><h3>Ваши области экспертизы</h3><p class="desc">Назовите 3–6 областей, в которых вы сильнее всего: например, «Бережливое производство», «Бюджет завода», «Построение команды».</p>
+    <div class="row"><input type="text" id="newArea" aria-label="Название области" placeholder="Название области" style="flex:1 1 220px"><button class="pri" data-act="addarea">Добавить</button></div></div>` : ''}
+  ${cvBox()}
+  <div class="hero">
+    <h3>🎙 Расскажите голосом — ИИ сам разложит по вопросам</h3>
+    <p>Говорите на русском, английском или испанском, хоть 20 минут. ${S.cv ? 'Резюме уже учтено — расскажите то, чего в нём нет: что делали лично вы и с какими цифрами. ' : ''}Ответьте в своём рассказе на эти вопросы — по порядку или как удобно:</p>
+    <ol>${items.map(i => `<li>${esc(i.probe || i.name)}</li>`).join('') || '<li>Сначала добавьте области экспертизы выше.</li>'}</ol>
+    <div class="row">${micBtn('story', '● Записать рассказ')}${fileBtn('story', '⬆ Загрузить аудиофайл', 'audio/*,video/mp4,video/webm')}</div>
+    <div class="prog" id="prog-story">${esc(prog.story || '')}</div>
+    <details ${S.story ? 'open' : ''}><summary>Текст рассказа (можно напечатать или вставить)</summary>
+      <textarea id="raw-story" data-f="story">${esc(S.story)}</textarea>
+      <div class="row"><button class="acc" data-act="struct:story" ${b ? 'disabled' : ''}>${b ? '<span class="spin"></span> Раскладываю по вопросам…' : S.cv ? '✦ Разложить рассказ и резюме по вопросам' : '✦ Разложить по вопросам'}</button></div>
+    </details>
+    ${!canRecord() ? `<p class="note" style="color:#bbb">${live() ? 'Запись голосом в этом браузере недоступна — загрузите аудиофайл (например, голосовое из телефона).' : 'В превью запись работает в Chrome/Edge или в приложении Claude для компьютера.'}</p>` : ''}
+  </div>
+  <div id="cards">${groups().map(g => `<div class="grp"><h2>${esc(g.name)}</h2><span>${g.items.filter(isDone).length} из ${g.items.length} с ответом</span></div>${g.items.map(card).join('') || '<p class="desc">Пока нет областей.</p>'}`).join('')}</div>`;
+}
+
+function vMot() {
+  return `<h2 class="big">Что вас мотивирует</h2>
+  <p class="lead">Оцените, насколько каждый пункт важен для вас (1 — наименее важно, 5 — наиболее). Правильных ответов нет: это помогает подобрать подходящую компанию, а не только должность.</p>
+  ${DIMS.map(([id, n, q]) => `<div class="dim"><div><h3>${esc(n)}</h3><p>${esc(q)}</p></div>${scaleBtns('mot:' + id, S.m[id])}</div>`).join('')}
+  <h2 class="big" style="margin-top:28px">Ваша ситуация</h2>
+  <p class="lead">Несколько вопросов о том, насколько вам сейчас актуальна смена работы. Это видит только консультант.</p>
+  <div class="card"><label for="r-moment">Что сейчас происходит в вашей карьере и почему вы рассматриваете новые возможности?</label>
+    <textarea id="r-moment" data-f="r.moment" placeholder="Например: растущая компания, но потолок по должности; хочу больше ответственности…">${esc(S.r.moment)}</textarea>
+    <div class="dim" style="border:0;padding:12px 0 0"><div><h3>Интерес к этой возможности</h3><p>${role.scenario === 'mapping' ? 'Насколько вы сейчас открыты к новому предложению?' : 'Насколько вам интересна эта позиция?'} (1 — слабо, 5 — очень)</p></div>${scaleBtns('rint', S.r.interest)}</div>
+    <div class="grid2"><div><label for="r-comp">Ожидания по компенсации</label><input id="r-comp" type="text" data-f="r.comp" value="${esc(S.r.comp)}" placeholder="Например: от 60 000 MXN в месяц"></div>
+    <div><label for="r-notice">Когда сможете выйти на новую работу?</label><input id="r-notice" type="text" data-f="r.notice" value="${esc(S.r.notice)}" placeholder="Например: через 30 дней"></div></div></div>`;
+}
+
+function vReview() {
+  if (S.done) return S.done === 'sent'
+    ? `<h2 class="big">Спасибо, ${esc(S.p.name.split(' ')[0])}!</h2><p class="lead">Ваш скоркард отправлен в Evolture Partners. Консультант изучит его и свяжется с вами.</p><button data-act="restart">Заполнить заново</button>`
+    : `<h2 class="big">Отправлено (превью)</h2><p class="lead">В рабочей версии анкета сохранится в таблицу Карен, ИИ оценит её по рубрике, и Карен получит письмо. В превью анкета ушла на экран рекрутера.</p><div class="row"><button class="pri" data-act="view:recruiter">Открыть экран рекрутера →</button><button data-act="restart">Заполнить заново</button></div>`;
+  const items = allItems(), open = items.filter(i => !isDone(i)).length, rated = Object.keys(S.m).length;
+  return `<h2 class="big">Проверка и отправка</h2>
+  <p class="lead">${open ? `Без ответа: ${open} из ${items.length}. Полные ответы дают более точную оценку.` : 'На все вопросы есть ответы.'} Мотивация: оценено ${rated} из 10.</p>
+  <div class="sum"><h3>${esc(S.p.name || 'Имя не указано')}</h3><div class="desc" style="margin:2px 0 0">${esc([S.p.title, S.p.company, S.p.email].filter(Boolean).join(' · '))}</div></div>
+  ${items.map(i => `<div class="sum"><h3>${esc(i.name)}</h3>${A(i.id).ev.length ? `<ul>${A(i.id).ev.map(x => `<li>${esc(x.result || x.action || x.situation)}</li>`).join('')}</ul>` : '<div class="desc" style="margin:4px 0 0">—</div>'}</div>`).join('')}
+  <label class="chk"><input type="checkbox" id="consent" data-f="consent" ${S.consent ? 'checked' : ''}> Я согласен(на), что Evolture Partners хранит эту информацию и передаёт её компании-работодателю в рамках этого отбора.</label>`;
+}
+
+function payload() {
+  return { roleId: role.id, scenario: role.scenario, company: role.company, position: role.position, submittedAt: new Date().toISOString(), profile: { ...S.p },
+    items: role.scenario === 'mapping' ? S.custom : undefined, story: S.story, cv: S.cv, recruit: { ...S.r },
+    answers: allItems().map(i => ({ id: i.id, name: i.name, group: groups().find(g => g.items.includes(i))?.name || '', answer: A(i.id).raw, evidence: A(i.id).ev })),
+    motivation: { ...S.m } };
+}
+function canLeave(s) { if (s === 0 && (!S.p.name.trim() || !/^\S+@\S+\.\S+$/.test(S.p.email))) { toast('Укажите имя и корректный email.'); return false; } return true; }
+async function submit() {
+  if (!S.consent) return toast('Отметьте согласие, чтобы отправить.');
+  if (!canLeave(0)) { S.step = 0; render(); return; }
+  if (!live()) {
+    const sub = { id: 'local-' + Date.now().toString(36), ...JSON.parse(JSON.stringify(payload())), role: JSON.parse(JSON.stringify(role)), scores: {} };
+    R.subs.unshift(sub); R.sel = sub.id; R.page = 'cand'; S.done = 'preview'; render();
+    if (sample) scoreSub(sub);
+    return;
+  }
+  busy.submit = true; render();
+  try { await post({ action: 'submit', vacancyId: role.id, consent: true, ...payload() }); S.done = 'sent'; } catch (e) { toast('Не удалось отправить: ' + e.message + '. Попробуйте ещё раз.'); }
+  busy.submit = false; render();
+}
+
+/* ================= Рекрутер: кандидаты ================= */
+const roleOf = sub => sub.scenario === 'mapping' ? { ...MAPPING_ROLE, groups: [{ name: 'Области экспертизы', items: sub.items || sub.answers.map(a => ({ id: a.id, name: a.name })) }] } : (sub.role || ROLES.find(r => r.id === sub.roleId) || NW_ROLE);
+const critList = r => r.groups.flatMap(g => g.items.map(i => ({ ...i, group: g.name })));
+const curSub = () => R.subs.find(s => s.id === R.sel);
+const SC = (sub, id) => sub.scores[id] || (sub.scores[id] = { ai: null, rec: { score: 0, title: '', note: '', sub: {} } });
+function finalOf(it, sc) {
+  if (it.sub) { const v = it.sub.map(s => sc.rec.sub[s.id] || (sc.ai && sc.ai.sub[s.id]) || 0).filter(Boolean); return v.length ? Math.round(v.reduce((x, y) => x + y, 0) / v.length * 10) / 10 : 0; }
+  return sc.rec.score || (sc.ai ? sc.ai.score : 0);
+}
+const avg = arr => { const v = arr.filter(x => x > 0); return v.length ? (Math.round(v.reduce((a, b) => a + b, 0) / v.length * 10) / 10).toFixed(1) : '–'; };
+const aiAvg = sub => avg(critList(roleOf(sub)).map(i => sub.scores[i.id]?.ai?.score || 0));
+const finAvg = sub => avg(critList(roleOf(sub)).map(i => finalOf(i, SC(sub, i.id))));
+const edited = sc => !!(sc.rec.score || Object.keys(sc.rec.sub).length || sc.rec.title || sc.rec.note);
+
+async function scoreSub(sub) {
+  busy['score:' + sub.id] = true; render();
+  try {
+    let res;
+    if (live()) res = await post({ action: 'score', id: sub.id });
+    else if (sample) res = await sample.json(scorePrompt(roleOf(sub), sub), { modelTier: 'complex' });
+    else throw new Error('ИИ ещё не подключён.');
+    for (const x of (res.scores || [])) SC(sub, x.id).ai = { score: +x.score || 1, title: x.title || '', axes: x.axes || {}, why: x.justification || '', sub: x.subScores || {} };
+    for (const [k, v] of Object.entries(res.all || {})) if (v?.ai && (k.startsWith('hp_') || k.startsWith('rc_'))) SC(sub, k).ai = v.ai;
+    if (sub.status !== 'Reviewed') sub.status = 'AI scored';
+    toast('ИИ оценил кандидата: ' + sub.profile.name + '. Проверьте и при необходимости поправьте.');
+  } catch (e) { toast(e.code === 'PLAN_LIMIT_SCORES' ? 'Лимит ИИ-оценок на тарифе Free исчерпан. Анкета сохранена — оценка откроется на тарифе Pro.' : 'Не получилось оценить: ' + e.message); }
+  busy['score:' + sub.id] = false; if (live()) refreshMe(); render();
+}
+async function saveSub(sub) {
+  sub.status = 'Reviewed';
+  if (!live()) { R.dirty = false; toast('Сохранено (в превью — только на этой странице).'); render(); return; }
+  busy.save = true; render();
+  try { const { error } = await sb.from('submissions').update({ scores: sub.scores, status: 'Reviewed' }).eq('id', sub.id); if (error) throw error; R.dirty = false; toast('Сохранено.'); }
+  catch (e) { toast('Не удалось сохранить: ' + e.message); }
+  busy.save = false; render();
+}
+const roleFromRow = v => ({ id: v.id, scenario: v.scenario === 'mapping' ? 'mapping' : 'role', status: v.status, company: v.company || '', position: v.position || '', summary: v.data?.summary || [], gaps: v.data?.gaps || [], offer: v.data?.offer || {}, groups: v.data?.groups || [] });
+const subFromRow = s => ({ id: s.id, roleId: s.vacancy_id, scenario: s.scenario === 'mapping' ? 'mapping' : 'role', status: s.status, submittedAt: s.created_at, ...s.payload, scores: s.scores || {} });
+async function refreshMe() { try { R.me = await post({ action: 'me' }); } catch (e) {} }
+async function loadAll() {
+  if (!live() || !session) return;
+  busy.load = true; render();
+  try {
+    const [v, sbm] = await Promise.all([sb.from('vacancies').select('*').order('created_at'), sb.from('submissions').select('*').order('created_at', { ascending: false })]);
+    if (v.error) throw v.error; if (sbm.error) throw sbm.error;
+    R.mapId = (v.data.find(x => x.scenario === 'mapping') || {}).id || '';
+    ROLES = v.data.filter(x => x.scenario !== 'mapping').map(roleFromRow);
+    R.subs = sbm.data.map(subFromRow); R.sel = R.subs[0]?.id || ''; R.loaded = true;
+    await refreshMe();
+  } catch (e) { toast('Не удалось загрузить данные: ' + (e.message || e)); }
+  busy.load = false; render();
+}
+async function authGo() {
+  const em = A_MODE.email.trim(), pw = A_MODE.pass;
+  if (!/^\S+@\S+\.\S+$/.test(em) || pw.length < 8) return toast('Нужен email и пароль от 8 символов.');
+  busy.auth = true; A_MODE.msg = ''; render();
+  try {
+    if (A_MODE.auth === 'up') {
+      const { data, error } = await sb.auth.signUp({ email: em, password: pw, options: { emailRedirectTo: location.origin + location.pathname } });
+      if (error) throw error;
+      if (!data.session) A_MODE.msg = 'Мы отправили письмо на ' + em + '. Перейдите по ссылке в нём, чтобы подтвердить аккаунт, затем войдите.';
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email: em, password: pw });
+      if (error) throw error;
+    }
+  } catch (e) { A_MODE.msg = /Invalid login/i.test(e.message) ? 'Неверный email или пароль.' : /registered/i.test(e.message) ? 'Такой email уже зарегистрирован — войдите.' : e.message; }
+  A_MODE.pass = ''; busy.auth = false; render();
+}
+async function addSampleRole() {
+  const { error } = await sb.from('vacancies').insert({ scenario: 'role', company: NW_ROLE.company, position: NW_ROLE.position, data: { groups: NW_ROLE.groups, summary: [], gaps: [], offer: {} } });
+  if (error) return toast(/PLAN_LIMIT_VACANCIES/.test(error.message) ? 'На тарифе Free можно держать 1 открытую вакансию.' : error.message);
+  loadAll();
+}
+function vAuth() {
+  const up = A_MODE.auth === 'up';
+  return `<h2 class="big">${up ? 'Создать кабинет рекрутера' : 'Вход для рекрутера'}</h2>
+  <p class="lead">${up ? 'Бесплатно: 1 вакансия и 3 кандидата с полной ИИ-оценкой. Ваши данные видите только вы.' : 'Войдите, чтобы увидеть свои вакансии и кандидатов.'}</p>
+  <div style="max-width:440px;display:grid;gap:12px">
+    <button class="pri" data-act="google" style="display:flex;gap:10px;justify-content:center;align-items:center"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Войти через Google</button>
+    <p class="note" style="text-align:center;margin:0">или по почте и паролю</p>
+    <div><label for="a-email">Email</label><input type="email" id="a-email" data-f="a.email" value="${esc(A_MODE.email)}" autocomplete="email"></div>
+    <div><label for="a-pass">Пароль${up ? ' (от 8 символов)' : ''}</label><input type="password" id="a-pass" data-f="a.pass" autocomplete="${up ? 'new-password' : 'current-password'}"></div>
+    <button class="pri" data-act="authgo" ${busy.auth ? 'disabled' : ''}>${busy.auth ? '<span class="spin"></span>' : up ? 'Создать кабинет' : 'Войти'}</button>
+    ${A_MODE.msg ? `<div class="tips">${esc(A_MODE.msg)}</div>` : ''}
+    <button class="lnk" data-act="authmode:${up ? 'in' : 'up'}">${up ? 'Уже есть кабинет? Войти' : 'Нет кабинета? Создать бесплатно'}</button>
+  </div>`;
+}
+function planBanner() {
+  if (!live() || !R.me) return '';
+  const m = R.me, names = { free: 'Free', pro: 'Pro', agency: 'Agency' };
+  return `<div class="card" style="margin-top:14px"><h3>Тариф ${esc(names[m.plan] || m.plan)}<span class="pill">ИИ-оценок: ${m.scoredUsed} из ${m.limits.scored}${m.limits.period === 'month' ? ' в мес.' : ''}</span></h3>
+  <p class="desc" style="margin:6px 0 0">Открытых вакансий: до ${m.limits.vacancies >= 100000 ? '∞' : m.limits.vacancies}. Анкеты кандидатов принимаются всегда; сверх лимита ИИ-оценка откроется после перехода на платный тариф.</p></div>`;
+}
+
+function vCands() {
+  const sub = curSub();
+  if (!sub) return `<h2 class="big">Пока нет кандидатов</h2><p class="lead">Отправленные анкеты появятся здесь.</p>`;
+  const r = roleOf(sub), b = busy['score:' + sub.id], scored = critList(r).some(i => sub.scores[i.id]?.ai);
+  const nEdit = critList(r).filter(i => edited(SC(sub, i.id))).length;
+  return `${confirmBox()}<button class="lnk" data-act="vac:${esc(sub.scenario === 'mapping' ? 'MAP' : sub.roleId)}">← ${esc(r.position)}</button>
+  <h2 class="big" style="margin-top:8px">${esc(sub.profile.name)}</h2>
+  <p class="lead" style="margin-bottom:8px">${esc([sub.profile.title, sub.profile.company].filter(Boolean).join(' · '))} — ${esc(r.scenario === 'mapping' ? 'Карта опыта' : r.position + ', ' + r.company)}${sub.sample ? ' · <i>ответы из загруженного PDF</i>' : ''}</p>
+  <div class="kpis"><div class="kpi"><b>${aiAvg(sub)}</b><span>Оценка ИИ по рубрике</span></div><div class="kpi f"><b>${finAvg(sub)}</b><span>Итоговая оценка</span></div><div class="kpi"><b>${nEdit}</b><span>поправлено рекрутером</span></div></div>
+  <div class="row"><button class="acc" data-act="score:${esc(sub.id)}" ${b ? 'disabled' : ''}>${b ? '<span class="spin"></span> ИИ оценивает по рубрике…' : scored ? '↻ Переоценить ИИ' : '✦ Оценить с ИИ'}</button>
+    <button class="pri" data-act="save" ${busy.save ? 'disabled' : ''}>${busy.save ? '<span class="spin"></span> Сохраняю…' : 'Сохранить' + (R.dirty ? ' •' : '')}</button>
+    <button data-act="askdel:cand:${esc(sub.id)}">✕ Удалить кандидата</button></div>
+  ${sub.status === 'Locked' ? `<div class="gaps"><b>Анкета получена, ИИ-оценка на паузе</b>Лимит ИИ-оценок вашего тарифа исчерпан. Ответы кандидата ниже доступны полностью; оценка и мэтчинг откроются на тарифе Pro.</div>` : ''}
+  ${vMatch(sub)}
+  <p class="note">ИИ ставит оценку строго по рубрике и доказательствам. Кликните другой балл, чтобы поправить: ваша оценка станет итоговой. Наведите курсор на балл, чтобы увидеть его описание.</p>
+  ${r.groups.map(g => `<div class="grp"><h2>${esc(g.name)}</h2></div>${g.items.map(it => critCard(sub, it)).join('')}`).join('')}
+  <div class="grp"><h2>High Potential Traits</h2><span>предварительно от ИИ · среднее ${avgOf(sub, HP, 'hp_')} · подтвердите на интервью</span></div>
+  ${HP.map(([id, n]) => traitRow(sub, 'hp_' + id, n)).join('')}
+  <div class="grp"><h2>Recruitability</h2><span>готовность к переходу · среднее ${avgOf(sub, RC, 'rc_')}</span></div>
+  ${RC.map(([id, n]) => traitRow(sub, 'rc_' + id, n, recruitInfo(sub, id))).join('')}
+  ${sub.cv ? `<details class="card"><summary><b>📄 Резюме кандидата</b></summary><p style="white-space:pre-wrap;margin:8px 0 0">${esc(sub.cv)}</p></details>` : ''}
+  <div class="grp"><h2>Мотивация</h2><span>самооценка кандидата</span></div>
+  <div class="mot">${DIMS.map(([id, n]) => `<div><span>${esc(n)}</span><b>${esc(sub.motivation?.[id] || '–')}</b></div>`).join('')}</div>`;
+}
+const traitVal = (sub, key) => { const sc = sub.scores?.[key]; return sc ? (sc.rec?.score || sc.ai?.score || 0) : 0; };
+const avgOf = (sub, list, pre) => avg(list.map(([id]) => traitVal(sub, pre + id)));
+function recruitInfo(sub, id) {
+  const r = sub.recruit || {};
+  if (id === 'moment') return r.moment ? 'Кандидат: «' + r.moment + '»' : 'Кандидат не ответил.';
+  if (id === 'interest') return r.interest ? 'Самооценка кандидата: ' + r.interest + ' из 5' : 'Кандидат не оценил.';
+  return [r.comp && 'Ожидания: ' + r.comp, r.notice && 'Выход: ' + r.notice].filter(Boolean).join(' · ') || 'Кандидат не указал.';
+}
+function traitRow(sub, key, name, info) {
+  const sc = SC(sub, key), ai = sc.ai, k2 = esc(sub.id) + ':' + key, cur = sc.rec.score || (ai ? ai.score : 0);
+  return `<div class="crit${edited(sc) ? ' edited' : ''}"><div><h3>${esc(name)}</h3>
+    ${info ? `<p class="desc" style="margin:4px 0 0">${esc(info)}</p>` : ''}
+    ${ai && ai.score ? `<div class="ailine"><span class="badge">ИИ ${esc(ai.score)}</span></div><p class="desc" style="margin:6px 0 0">${esc(ai.why)}</p>` : ai ? `<p class="desc" style="margin:6px 0 0">ИИ: мало данных. ${esc(ai.why)}</p>` : '<p class="desc">Ещё не оценено — нажмите «Оценить с ИИ» или поставьте балл сами.</p>'}</div>
+    <div class="ctrl"><label>Оценка ${cur ? '· <b>' + cur + '</b>' : ''}${sc.rec.score ? ' (рекрутер)' : ai && ai.score ? ' (ИИ)' : ''}</label>
+    ${scaleBtns('rscore:' + k2, cur, ai && ai.score)}
+    <label for="rn-${key}">Комментарий рекрутера</label><input type="text" id="rn-${key}" data-f="rnote:${k2}" value="${esc(sc.rec.note)}" placeholder="Например: подтвердил на интервью">
+    ${edited(sc) ? `<div class="row"><button data-act="reset:${k2}">Вернуть оценку ИИ</button></div>` : ''}</div></div>`;
+}
+function critCard(sub, it) {
+  const sc = SC(sub, it.id), ai = sc.ai, a = sub.answers.find(x => x.id === it.id) || {}, fin = finalOf(it, sc), key = esc(sub.id) + ':' + it.id;
+  const ev = (a.evidence || []).filter(x => x.situation || x.task || x.action || x.result);
+  return `<div class="crit${edited(sc) ? ' edited' : ''}">
+   <div><h3>${esc(it.name)}</h3>
+    ${ai ? `<div class="ailine"><span class="badge">ИИ ${esc(ai.score)}</span><b>${esc(ai.title)}</b></div>
+      <div class="axes">${AXES.map(([k, l]) => `<span class="${ai.axes[k] ? 'y' : ''}">${ai.axes[k] ? '✓' : '·'} ${l}</span>`).join('')}</div>
+      <p class="desc" style="margin:8px 0 0">${esc(ai.why)}</p>` : '<p class="desc">Ещё не оценено.</p>'}
+    ${ev.length ? `<ul class="evl">${ev.map(x => `<li><b>С/З:</b> ${esc([x.situation, x.task].filter(Boolean).join(' — '))} <b>Д:</b> ${esc(x.action)} <b>Р:</b> ${esc(x.result)}</li>`).join('')}</ul>` : ''}
+    ${a.answer ? `<details><summary>Ответ кандидата</summary><p style="margin:6px 0 0">${esc(a.answer)}</p></details>` : ''}
+    ${it.a ? `<details><summary>Якоря рубрики</summary><p style="margin:6px 0 0"><b>1</b> ${esc(it.a['1'])}<br><b>3</b> ${esc(it.a['3'])}<br><b>5</b> ${esc(it.a['5'])}</p></details>` : ''}
+   </div>
+   <div class="ctrl">
+    <label>Итоговая оценка ${fin ? '· <b>' + fin + '</b>' : ''}${sc.rec.score || Object.keys(sc.rec.sub).length ? ' (рекрутер)' : ai ? ' (ИИ)' : ''}</label>
+    ${it.sub ? it.sub.map(s => `<div class="subr"><span>${esc(s.name)}</span>${scaleBtns('rs:' + key + ':' + s.id, sc.rec.sub[s.id] || (ai && ai.sub[s.id]) || 0, ai && ai.sub[s.id], s.a)}</div>`).join('')
+      : scaleBtns('rscore:' + key, sc.rec.score || (ai ? ai.score : 0), ai && ai.score, it.a)}
+    <label for="rt-${it.id}">Название уровня</label><input type="text" id="rt-${it.id}" data-f="rtitle:${key}" value="${esc(sc.rec.title || (ai ? ai.title : ''))}">
+    <label for="rn-${it.id}">Комментарий рекрутера</label><input type="text" id="rn-${it.id}" data-f="rnote:${key}" value="${esc(sc.rec.note)}" placeholder="Почему изменили (необязательно)">
+    ${edited(sc) ? `<div class="row"><button data-act="reset:${key}">Вернуть оценку ИИ</button></div>` : ''}
+   </div></div>`;
+}
+
+/* ================= Рекрутер: вакансии (Company Intake) ================= */
+async function buildProfile() {
+  if (!I.transcript.trim() && !I.vacancy.trim() && !(live() && I.url.trim())) return toast('Добавьте запись встречи или описание вакансии.');
+  if (!aiOK()) return toast('ИИ ещё не подключён.');
+  busy.intake = true; render();
+  try {
+    const d = { company: I.company, position: I.position, scenario: I.scenario, transcript: I.transcript, vacancy: I.vacancy };
+    if (live() && I.url.trim() && !I.vacancy.trim()) d.url = I.url.trim();
+    const out = live() ? await post({ action: 'intake', ...d }) : await sample.json(intakePrompt(d), { modelTier: 'complex' });
+    if (out.vacancyText) I.vacancy = out.vacancyText;
+    out.groups = (out.groups || []).map(g => ({ name: g.name, items: (g.items || []).map(it => ({ ...it, a: it.a || { '1': '', '3': '', '5': '' }, sub: it.sub && it.sub.length ? it.sub.map(s => ({ ...s, a: s.a || { '1': '', '3': '', '5': '' } })) : undefined })) }));
+    I.out = out; I.savedId = '';
+    if (!I.company && out.company) I.company = out.company;
+    if (!I.position && out.position) I.position = out.position;
+    toast('Профиль вакансии готов. Проверьте и отредактируйте.');
+  } catch (e) { toast('Не получилось собрать профиль: ' + e.message); }
+  busy.intake = false; render();
+}
+async function fetchUrl() {
+  if (!I.url.trim()) return toast('Вставьте ссылку на страницу вакансии.');
+  if (!live()) return toast('В превью страницы по ссылке не загружаются (ограничение песочницы). После установки сервер Карен загрузит страницу сам. Сейчас скопируйте текст вакансии в поле.');
+  toast('Ссылка принята: сервер загрузит страницу при сборке профиля вакансии.');
+}
+async function saveRole() {
+  const o = I.out; if (!o) return;
+  let id = (I.selRole && I.selRole !== 'new') ? I.selRole : ((I.company || 'ROLE').replace(/[^A-Za-z0-9]/g, '').slice(0, 6).toUpperCase() || 'ROLE') + '-' + Date.now().toString(36).slice(-4).toUpperCase();
+  const r = { id, scenario: 'role', company: I.company, position: I.position, summary: o.summary || [], gaps: o.gaps || [], offer: o.offer || {}, groups: o.groups };
+  busy.saveRole = true; render();
+  try {
+    if (live()) {
+      const row = { company: I.company, position: I.position, scenario: I.scenario === 'discovery' ? 'discovery' : 'role', data: { groups: o.groups, summary: o.summary || [], gaps: o.gaps || [], offer: o.offer || {} } };
+      if (I.selRole && I.selRole !== 'new') { const { error } = await sb.from('vacancies').update(row).eq('id', I.selRole); if (error) throw error; }
+      else { const { data, error } = await sb.from('vacancies').insert(row).select('id').single(); if (error) throw error; id = data.id; r.id = id; }
+    }
+    const at = ROLES.findIndex(x => x.id === id); if (at >= 0) ROLES[at] = r; else ROLES.push(r);
+    I.savedId = id; I.selRole = id; R.page = 'vac'; R.vacId = id; R.vacTab = 'profile'; toast('Вакансия сохранена.');
+  } catch (e) { toast(/PLAN_LIMIT_VACANCIES/.test(e.message) ? 'На вашем тарифе лимит открытых вакансий исчерпан. Закройте старую вакансию или перейдите на Pro.' : 'Не удалось сохранить: ' + e.message); }
+  busy.saveRole = false; render();
+}
+function openRole(id) {
+  if (id === 'new') { I = { ...I, selRole: 'new', company: '', position: '', scenario: 'role', transcript: '', vacancy: '', url: '', audioName: '', docName: '', out: null, savedId: '' }; return; }
+  const r = ROLES.find(x => x.id === id); if (!r) return;
+  I = { ...I, selRole: id, company: r.company, position: r.position, scenario: 'role', transcript: '', vacancy: '', url: '', audioName: '', docName: '', out: JSON.parse(JSON.stringify({ summary: r.summary || [], gaps: r.gaps || [], offer: r.offer || {}, groups: r.groups })), savedId: id };
+}
+const candLink = id => (live() ? location.origin + location.pathname : 'https://<адрес-платформы>/') + '?v=' + encodeURIComponent(id === 'MAP' ? (R.mapId || 'MAP') : id);
+
+function vRoles() {
+  const o = I.out, ba = busy['a:transcript'];
+  return `${R.page === 'newvac' ? `<button class="lnk" data-act="page:home">← Все компании</button><h2 class="big" style="margin-top:8px">Новая вакансия</h2>` : ''}
+  <p class="lead" style="margin-top:16px">Загрузите запись встречи с компанией и описание вакансии. ИИ соберёт профиль позиции: компетенции, описания, вопросы для кандидата и рубрику 1–5. Это «синие блоки» скоркарда.</p>
+  <div class="grid2"><div><label for="i-company">Компания</label><input type="text" id="i-company" data-f="i.company" value="${esc(I.company)}"></div>
+    <div><label for="i-position">Должность</label><input type="text" id="i-position" data-f="i.position" value="${esc(I.position)}"></div></div>
+  <div class="row" style="margin-top:14px"><span class="note" style="font-size:14px">Сценарий:</span>
+    <div class="tog" style="display:inline-flex;background:var(--plane);border-radius:12px;padding:4px;gap:4px">${[['role', 'Позиция определена'], ['discovery', 'Позиция определяется (Role Discovery)']].map(([k, l]) => `<button data-act="iscn:${k}" style="border:0;${I.scenario === k ? 'background:var(--bg)' : 'background:none'}">${l}</button>`).join('')}</div></div>
+
+  <div class="src" style="margin-top:18px"><h3>1. Запись встречи с компанией</h3><p class="desc">Аудио или видео встречи (Zoom, Meet, диктофон). Длинные записи режутся на части и расшифровываются автоматически.</p>
+    <div class="row">${fileBtn('transcript', '⬆ Загрузить запись встречи', 'audio/*,video/mp4,video/webm')}${micBtn('transcript', '● Надиктовать заметки')}</div>
+    <div class="prog" id="prog-transcript">${esc(prog.transcript || '')}${ba ? ' <span class="spin"></span>' : ''}</div>
+    ${I.audioName ? `<p class="note">Файл: ${esc(I.audioName)}</p>` : ''}
+    <label for="raw-transcript" style="margin-top:10px">Расшифровка встречи (заполнится автоматически, или вставьте готовую из Zoom/Meet)</label>
+    <textarea id="raw-transcript" data-f="i.transcript" style="min-height:120px">${esc(I.transcript)}</textarea></div>
+
+  <div class="src"><h3>2. Описание вакансии</h3><p class="desc">Файл (PDF, DOCX, TXT), ссылка на страницу или просто текст.</p>
+    <div class="row">${fileBtn('doc', '⬆ Загрузить файл вакансии', '.pdf,.docx,.txt,.md')}${I.docName ? `<span class="note">${esc(I.docName)}</span>` : ''}</div>
+    <div class="row"><input type="url" id="i-url" data-f="i.url" value="${esc(I.url)}" placeholder="https://… страница вакансии" style="flex:1 1 260px" aria-label="Ссылка на вакансию"><button data-act="fetchurl" ${busy.url ? 'disabled' : ''}>${busy.url ? '<span class="spin"></span>' : 'Загрузить страницу'}</button></div>
+    <label for="i-vac" style="margin-top:10px">Текст вакансии</label>
+    <textarea id="i-vac" data-f="i.vacancy" style="min-height:120px">${esc(I.vacancy)}</textarea></div>
+
+  <div class="row"><button class="acc" data-act="intake" ${busy.intake ? 'disabled' : ''} style="min-height:52px;font-size:17px">${busy.intake ? '<span class="spin"></span> ИИ собирает профиль…' : o ? '↻ Пересобрать профиль' : '✦ Собрать профиль вакансии'}</button></div>
+  ${o ? roleEditor(o) : ''}`;
+}
+function roleEditor(o) {
+  const ta = (f, v, lbl, h = 56) => `<div><label>${lbl}</label><textarea data-f="${f}" style="min-height:${h}px">${esc(v)}</textarea></div>`;
+  return `<div class="grp"><h2>Профиль вакансии</h2><span>всё можно править</span></div>
+  ${o.summary?.length ? `<div class="card"><h3>Что важно клиенту</h3><ul>${o.summary.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+  ${o.gaps?.length ? `<div class="gaps"><b>Уточнить у клиента</b><ul>${o.gaps.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+  <div class="card"><h3>Профиль мотивации компании</h3><p class="desc">Что компания и роль дают или требуют (1–5; пусто — нет данных). Сравнивается с мотивацией кандидата при мэтчинге.</p>
+    ${DIMS.map(([id, n, q]) => `<div class="dim" style="padding:8px 0"><div><h3 style="font-size:15px">${esc(n)}</h3></div>${scaleBtns('offer:' + id, (o.offer || {})[id] || 0)}</div>`).join('')}</div>
+  ${o.groups.map((g, gi) => `<div class="grp"><h2>${esc(g.name)}</h2><span>${plural(g.items.length, 'критерий', 'критерия', 'критериев')}</span></div>
+    ${g.items.map((it, ii) => `<div class="ed">
+      <div class="hd"><input type="text" aria-label="Название компетенции" data-f="o:${gi}:${ii}:name" value="${esc(it.name)}"><button data-act="odel:${gi}:${ii}" aria-label="Удалить">✕</button></div>
+      ${ta(`o:${gi}:${ii}:desc`, it.desc, 'Что ищет компания')}
+      ${ta(`o:${gi}:${ii}:probe`, it.probe, 'Вопрос кандидату (STAR)')}
+      ${it.sub ? `<div class="subed">${it.sub.map((s, si) => `<div><input type="text" aria-label="Ценность" data-f="os:${gi}:${ii}:${si}:name" value="${esc(s.name)}" style="font-weight:600"></div>${ta(`os:${gi}:${ii}:${si}:desc`, s.desc, 'Описание', 44)}<div class="anc">${['1', '3', '5'].map(k => ta(`osa:${gi}:${ii}:${si}:${k}`, s.a[k], 'Уровень ' + k, 44)).join('')}</div>`).join('')}</div>`
+        : `<details><summary>Рубрика 1 / 3 / 5</summary><div class="anc">${['1', '3', '5'].map(k => ta(`oa:${gi}:${ii}:${k}`, it.a[k], 'Уровень ' + k)).join('')}</div></details>`}
+    </div>`).join('')}
+    <button data-act="oadd:${gi}">+ Добавить критерий</button>`).join('')}
+  <div class="nav"><span></span><div class="row" style="margin:0"><button class="pri" data-act="saverole" ${busy.saveRole ? 'disabled' : ''}>${busy.saveRole ? '<span class="spin"></span> Сохраняю…' : 'Сохранить вакансию'}</button></div></div>
+  ${I.savedId ? `<div class="card done"><h3>Ссылка для кандидатов</h3><div class="link">${esc(candLink(I.savedId))}</div>
+    <div class="row"><button data-act="copylink">Скопировать ссылку</button>${!live() ? `<button class="acc" data-act="tryrole:${esc(I.savedId)}">Открыть бриф кандидата для этой вакансии →</button>` : ''}</div></div>` : ''}`;
+}
+
+/* ================= Админка: компании, вакансии, мэтчинг ================= */
+const STATUS = { 'Submitted': 'Новый', 'AI scored': 'Оценён ИИ', 'Needs scoring': 'Нужна оценка', 'Reviewed': 'Проверен' };
+const statusOf = s => STATUS[s.status] || (critList(roleOf(s)).some(i => s.scores[i.id]?.ai) ? 'Оценён ИИ' : 'Новый');
+const subsOf = id => R.subs.filter(s => id === 'MAP' ? s.scenario === 'mapping' : (s.roleId === id && s.scenario !== 'mapping'));
+const roleById = id => id === 'MAP' ? { ...MAPPING_ROLE, company: 'Без вакансии' } : ROLES.find(r => r.id === id);
+function motFit(sub, r) {
+  const o = r.offer || {}, m = sub.motivation || {};
+  const d = DIMS.map(([k]) => (o[k] > 0 && m[k] > 0) ? Math.abs(o[k] - m[k]) : null).filter(x => x !== null);
+  return d.length >= 3 ? 1 - d.reduce((a, b) => a + b, 0) / d.length / 4 : null;
+}
+function matchOf(sub) {
+  const r = roleOf(sub), f = parseFloat(finAvg(sub)), comp = isNaN(f) ? null : (f - 1) / 4, mot = r.scenario === 'mapping' ? null : motFit(sub, r);
+  return { comp, mot, total: comp === null ? null : mot === null ? comp : 0.7 * comp + 0.3 * mot };
+}
+const pct = x => x === null || x === undefined ? '–' : Math.round(x * 100) + '%';
+const bar = x => `<span class="mbar"><i style="width:${x === null ? 0 : Math.round(x * 100)}%"></i></span>`;
+function companies() { const m = {}; ROLES.forEach(r => (m[r.company || '—'] = m[r.company || '—'] || []).push(r)); return m; }
+const ranked = id => subsOf(id).map(s => ({ s, m: matchOf(s) })).sort((a, b) => (b.m.total ?? -1) - (a.m.total ?? -1));
+
+function confirmBox() {
+  const c = R.confirm; if (!c) return '';
+  return `<div class="gaps" style="border-left-color:var(--bad)"><b>${esc(c.title)}</b>${esc(c.text)}
+    <div class="row"><button class="pri" style="background:var(--bad);border-color:var(--bad)" data-act="delgo" ${busy.del ? 'disabled' : ''}>${busy.del ? '<span class="spin"></span>' : 'Удалить навсегда'}</button><button data-act="delcancel">Отмена</button></div></div>`;
+}
+function askDelete(kind, id) {
+  if (kind === 'cand') { const s = R.subs.find(x => x.id === id); R.confirm = { kind, id, title: 'Удалить кандидата ' + (s?.profile.name || '') + '?', text: ' Анкета, ответы и все оценки будут удалены без возможности восстановления.' }; }
+  else if (kind === 'vac') { const r = roleById(id), n = subsOf(id).length; R.confirm = { kind, id, title: 'Удалить вакансию «' + (r?.position || '') + '»?', text: ` Вместе с ней удалятся ${plural(n, 'кандидат', 'кандидата', 'кандидатов')} и их оценки. Ссылка для кандидатов перестанет работать.` }; }
+  else { const rs = ROLES.filter(r => (r.company || '—') === id), n = rs.reduce((a, r) => a + subsOf(r.id).length, 0); R.confirm = { kind, id, title: 'Удалить компанию «' + id + '» целиком?', text: ` Удалятся ${plural(rs.length, 'вакансия', 'вакансии', 'вакансий')} и ${plural(n, 'кандидат', 'кандидата', 'кандидатов')} со всеми оценками.` }; }
+  render(); window.scrollTo?.({ top: 0 });
+}
+async function doDelete() {
+  const c = R.confirm; if (!c) return;
+  const vids = c.kind === 'company' ? ROLES.filter(r => (r.company || '—') === c.id).map(r => r.id) : c.kind === 'vac' ? [c.id] : [];
+  busy.del = true; render();
+  try {
+    if (live()) {
+      if (c.kind === 'cand') { const { error } = await sb.from('submissions').delete().eq('id', c.id); if (error) throw error; }
+      else {
+        let r1 = await sb.from('submissions').delete().in('vacancy_id', vids); if (r1.error) throw r1.error;
+        r1 = await sb.from('vacancies').delete().in('id', vids); if (r1.error) throw r1.error;
+      }
+    }
+    if (c.kind === 'cand') { R.subs = R.subs.filter(s => s.id !== c.id); R.page = R.vacId ? 'vac' : 'home'; }
+    else { R.subs = R.subs.filter(s => !vids.includes(s.roleId)); ROLES = ROLES.filter(r => !vids.includes(r.id)); R.page = 'home'; R.vacId = ''; }
+    toast('Удалено.'); R.confirm = null;
+    if (live()) refreshMe();
+  } catch (e) { toast('Не удалось удалить: ' + (e.message || e)); }
+  busy.del = false; render();
+}
+async function toggleOpen(id) {
+  const r = ROLES.find(x => x.id === id); if (!r) return;
+  const status = r.status === 'closed' ? 'open' : 'closed';
+  if (live()) { const { error } = await sb.from('vacancies').update({ status }).eq('id', id); if (error) return toast(/PLAN_LIMIT/.test(error.message) ? 'Лимит открытых вакансий на тарифе исчерпан.' : error.message); }
+  r.status = status; toast(status === 'closed' ? 'Набор закрыт: ссылка для кандидатов больше не работает, данные сохранены.' : 'Набор снова открыт.'); render();
+}
+
+function vHome() {
+  const waiting = R.subs.filter(s => statusOf(s) !== 'Проверен').length, comp = companies();
+  const rows = Object.entries(comp).flatMap(([c, rs]) => rs.map(r => { const rk = ranked(r.id), best = rk[0];
+    return `<tr><td>${esc(c)}</td><td><button class="lnk" data-act="vac:${esc(r.id)}">${esc(r.position)}</button></td><td>${rk.length}</td><td>${best && best.m.total !== null ? `${esc(best.s.profile.name)} · <b>${pct(best.m.total)}</b>` : '–'}</td><td>${rk.filter(x => statusOf(x.s) !== 'Проверен').length}</td></tr>`; }));
+  if (subsOf('MAP').length) rows.push(`<tr><td>—</td><td><button class="lnk" data-act="vac:MAP">Карта опыта (без вакансии)</button></td><td>${subsOf('MAP').length}</td><td>–</td><td>${subsOf('MAP').filter(s => statusOf(s) !== 'Проверен').length}</td></tr>`);
+  return `${confirmBox()}<h2 class="big">Обзор</h2>
+  <div class="kpis"><div class="kpi"><b>${Object.keys(comp).length}</b><span>компаний</span></div><div class="kpi"><b>${ROLES.length}</b><span>вакансий</span></div><div class="kpi"><b>${R.subs.length}</b><span>кандидатов</span></div><div class="kpi f"><b>${waiting}</b><span>ждут вашей проверки</span></div></div>
+  ${planBanner()}
+  <div class="row"><button class="acc" data-act="newvac">+ Новая вакансия</button>${live() && !ROLES.length ? '<button data-act="samplerole">Добавить пример: National Wire</button>' : ''}</div>
+  ${live() && R.mapId ? `<div class="card" style="margin-top:14px"><h3>Ваша ссылка «Карта опыта»</h3><p class="desc">Для кандидатов без конкретной вакансии: они описывают свою экспертизу, а вы получаете оценку.</p><div class="link">${esc(candLink('MAP'))}</div><div class="row"><button data-act="copylink:MAP">Скопировать</button></div></div>` : ''}
+  <div class="scroll" style="margin-top:16px"><table class="tbl stack"><thead><tr><th>Компания</th><th>Вакансия</th><th>Кандидатов</th><th>Лучший мэтч</th><th>Ждут проверки</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+  ${Object.keys(comp).length ? `<details style="margin-top:24px"><summary>Управление: удалить компанию целиком</summary><div class="row">${Object.keys(comp).map(c => `<button data-act="askdel:company:${esc(c)}">✕ ${esc(c)}</button>`).join('')}</div></details>` : ''}`;
+}
+
+function vVac() {
+  const id = R.vacId, r = roleById(id); if (!r) return '<p>Вакансия не найдена.</p>';
+  const map = id === 'MAP', tabs = map ? [['cands', 'Кандидаты']] : [['cands', 'Кандидаты и мэтчинг'], ['compare', 'Сравнение'], ['profile', 'Профиль вакансии']];
+  const t = map ? 'cands' : R.vacTab;
+  return `${confirmBox()}<button class="lnk" data-act="page:home">← Все компании</button>
+  <h2 class="big" style="margin-top:8px">${esc(r.position)}${r.status === 'closed' ? ' <span class="pill">набор закрыт</span>' : ''}</h2><p class="lead" style="margin-bottom:8px">${esc(r.company)}</p>
+  ${map ? '' : `<div class="row" style="margin:0 0 14px"><button data-act="toggleopen:${esc(id)}">${r.status === 'closed' ? 'Открыть набор' : 'Закрыть набор'}</button><button data-act="askdel:vac:${esc(id)}">✕ Удалить вакансию</button></div>`}
+  <div class="tog" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${t === k}" data-act="vtab:${k}" class="${t === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+  ${t === 'cands' ? vVacCands(id, r) : t === 'compare' ? vCompare(id, r) : vRoles()}`;
+}
+
+function vVacCands(id, r) {
+  const rk = ranked(id), noOffer = id !== 'MAP' && !DIMS.some(([k]) => (r.offer || {})[k] > 0);
+  return `${id !== 'MAP' || (live() && R.mapId) ? `<div class="card" style="margin-top:16px"><h3>Ссылка для кандидатов</h3><div class="link">${esc(candLink(id))}</div><div class="row"><button data-act="copylink:${esc(id)}">Скопировать</button></div></div>` : ''}
+  ${rk.length ? `<div class="scroll"><table class="tbl stack" style="margin-top:12px"><thead><tr><th>#</th><th>Кандидат</th><th>Компетенции</th><th>Мотивация</th><th>Мэтч</th><th>Статус</th></tr></thead><tbody>
+    ${rk.map(({ s, m }, i) => `<tr><td>${i + 1}</td><td><button class="lnk" data-act="cand:${esc(s.id)}">${esc(s.profile.name)}</button><small class="note" style="display:block">${esc([s.profile.title, s.profile.company].filter(Boolean).join(' · '))}</small></td>
+      <td>${esc(finAvg(s))} / 5</td><td>${pct(m.mot)}</td><td>${bar(m.total)} <b>${pct(m.total)}</b></td><td>${esc(statusOf(s))}</td></tr>`).join('')}</tbody></table></div>`
+    : '<p class="lead">Пока никто не заполнил бриф по этой вакансии. Отправьте кандидатам ссылку выше.</p>'}
+  <p class="note">Мэтч = 70% компетенции (итоговый балл: 1 → 0%, 5 → 100%) + 30% совпадение мотивации кандидата с профилем компании.${noOffer ? ' <b>Профиль мотивации компании не заполнен</b> — пока мэтч считается только по компетенциям. Заполните его во вкладке «Профиль вакансии».' : ''} Кандидаты без оценки внизу списка: откройте их и нажмите «Оценить с ИИ».</p>`;
+}
+
+function vCompare(id, r) {
+  const rk = ranked(id); if (!rk.length) return '<p class="lead" style="margin-top:16px">Пока нет кандидатов для сравнения.</p>';
+  const cell = v => v ? `<td class="sc s${Math.round(v)}">${v}</td>` : '<td class="sc">–</td>';
+  return `<p class="note" style="margin-top:16px">Итоговые баллы 1–5 (после правок рекрутера). Таблицу можно скопировать в Excel, Notion или Word.</p>
+  <div class="row"><button data-act="copytable">Скопировать таблицу</button></div>
+  <div class="scroll"><table class="tbl cmp" id="cmpT"><thead><tr><th>Критерий</th>${rk.map(({ s }) => `<th>${esc(s.profile.name)}</th>`).join('')}</tr></thead><tbody>
+  ${r.groups.map(g => `<tr class="gr"><td colspan="${rk.length + 1}">${esc(g.name)}</td></tr>${g.items.map(it => `<tr><td>${esc(it.name)}</td>${rk.map(({ s }) => cell(finalOf(it, SC(s, it.id)))).join('')}</tr>`).join('')}`).join('')}
+  <tr class="tot"><td>Средний балл</td>${rk.map(({ s }) => `<td>${esc(finAvg(s))}</td>`).join('')}</tr>
+  <tr class="gr"><td colspan="${rk.length + 1}">High Potential Traits</td></tr>${HP.map(([id, n]) => `<tr><td>${esc(n)}</td>${rk.map(({ s }) => cell(traitVal(s, 'hp_' + id))).join('')}</tr>`).join('')}
+  <tr class="gr"><td colspan="${rk.length + 1}">Recruitability</td></tr>${RC.map(([id, n]) => `<tr><td>${esc(n)}</td>${rk.map(({ s }) => cell(traitVal(s, 'rc_' + id))).join('')}</tr>`).join('')}
+  <tr class="tot"><td>Мотивация (совпадение)</td>${rk.map(({ m }) => `<td>${pct(m.mot)}</td>`).join('')}</tr>
+  <tr class="tot"><td>Мэтч</td>${rk.map(({ m }) => `<td><b>${pct(m.total)}</b></td>`).join('')}</tr>
+  </tbody></table></div>`;
+}
+
+function vMatch(sub) {
+  const r = roleOf(sub), m = matchOf(sub), o = r.offer || {};
+  return `<div class="card" style="margin-top:14px"><h3>Мэтчинг с вакансией<span class="pill">${pct(m.total)}</span></h3>
+  <div class="kpis" style="margin-top:10px"><div class="kpi"><b>${pct(m.comp)}</b><span>компетенции (70%)</span></div><div class="kpi"><b>${pct(m.mot)}</b><span>мотивация (30%)</span></div></div>
+  ${r.scenario === 'mapping' ? '' : `<div class="mrows">${DIMS.map(([k, n]) => `<div><span>${esc(n)}</span><span class="note">кандидат <b>${esc(sub.motivation?.[k] || '–')}</b> · компания <b>${o[k] > 0 ? o[k] : '–'}</b>${o[k] > 0 && sub.motivation?.[k] ? (Math.abs(o[k] - sub.motivation[k]) >= 2 ? ' · ⚠ расхождение' : ' · ✓') : ''}</span></div>`).join('')}</div>`}</div>`;
+}
+
+/* ================= Отрисовка ================= */
+function render() {
+  const rv = view === 'recruiter';
+  if (rv) {
+    if (live() && !session) { $('#side').innerHTML = ''; $('#app').innerHTML = sb ? vAuth() : '<p class="lead"><span class="spin"></span> Загрузка…</p>'; }
+    else if (live() && !R.loaded) { $('#side').innerHTML = ''; $('#app').innerHTML = '<p class="lead"><span class="spin"></span> Загружаю ваши данные…</p>'; }
+    else {
+      const comp = companies();
+      $('#side').innerHTML = `<button data-act="page:home" class="${R.page === 'home' ? 'on' : ''}"><b>⌂</b><span>Обзор</span></button>` +
+        Object.entries(comp).map(([c, rs]) => `<p class="note" style="margin:12px 10px 2px;font-weight:600">${esc(c)}</p>` + rs.map(r => `<button data-act="vac:${esc(r.id)}" class="${R.page !== 'home' && R.page !== 'newvac' && R.vacId === r.id ? 'on' : ''}"><b>${subsOf(r.id).length}</b><span>${esc(r.position)}<small>${plural(subsOf(r.id).length, 'кандидат', 'кандидата', 'кандидатов')}${r.status === 'closed' ? ' · закрыт' : ''}</small></span></button>`).join('')).join('') +
+        (subsOf('MAP').length ? `<p class="note" style="margin:12px 10px 2px;font-weight:600">Без вакансии</p><button data-act="vac:MAP" class="${R.vacId === 'MAP' && R.page !== 'home' ? 'on' : ''}"><b>${subsOf('MAP').length}</b><span>Карта опыта</span></button>` : '') +
+        `<button data-act="newvac" class="${R.page === 'newvac' ? 'on' : ''}" style="margin-top:10px"><b>+</b><span>Новая вакансия</span></button>`;
+      $('#app').innerHTML = R.page === 'home' ? vHome() : R.page === 'vac' ? vVac() : R.page === 'cand' ? vCands() : vRoles();
+    }
+    $('#hTitle').textContent = 'Админка рекрутера';
+    $('#hSub').textContent = 'Компании → вакансии → кандидаты · ИИ оценивает, решение за вами';
+  } else {
+    $('#side').innerHTML = STEPS.map((s, i) => `<button data-act="go:${i}" class="${i === S.step ? 'on' : ''} ${i < S.step ? 'ok' : ''}" ${i === S.step ? 'aria-current="step"' : ''}><b>${i < S.step ? '✓' : i + 1}</b>${s}</button>`).join('');
+    const last = S.step === 3;
+    $('#app').innerHTML = [vAbout, vAch, vMot, vReview][S.step]() + (S.done && last ? '' : `<div class="nav">${S.step ? '<button data-act="back">← Назад</button>' : '<span></span>'}${last
+      ? `<button class="pri" data-act="submit" ${busy.submit ? 'disabled' : ''}>${busy.submit ? '<span class="spin"></span> Отправляю…' : 'Отправить'}</button>` : '<button class="pri" data-act="next">Далее →</button>'}</div>`);
+    $('#hTitle').textContent = role.position;
+    $('#hSub').textContent = (role.company ? role.company + ' · ' : '') + 'Скоркард кандидата';
+  }
+  const pv = !live();
+  if (live()) { $('#modeTag').innerHTML = rv && session ? `<span>${esc(session.user.email)}</span><button data-act="logout">Выйти</button>` : ''; micUI(); return; }
+  $('#modeTag').innerHTML = (pv ? `<span>Превью${sample ? ' · ИИ включён' : ''} · не сохраняется</span>` : '') +
+    (pv || rv ? `<button data-act="view:candidate" class="${rv ? '' : 'on'}">Кандидат</button><button data-act="view:recruiter" class="${rv ? 'on' : ''}">Рекрутер</button>` : '') +
+    (pv && !rv ? `<select data-act-change="role" aria-label="Вакансия для брифа">${ROLES.map(r => `<option value="${esc(r.id)}" ${role.id === r.id ? 'selected' : ''}>${esc(r.position)}</option>`).join('')}<option value="MAP" ${role.scenario === 'mapping' ? 'selected' : ''}>Карта опыта (без вакансии)</option></select>` : '');
+  micUI();
+}
+function go(n) { if (n > S.step && !canLeave(S.step)) return; if (rec) stopRec(); S.step = n; render(); window.scrollTo?.({ top: 0 }); }
+function setRole(id) { role = id === 'MAP' ? MAPPING_ROLE : (ROLES.find(r => r.id === id) || NW_ROLE); S.roleId = role.id; S.a = {}; S.story = ''; S.custom = []; render(); }
+
+/* ================= События ================= */
+document.addEventListener('input', e => {
+  const f = e.target.dataset?.f; if (!f) return;
+  const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value, p = f.split(':'), k = p[0];
+  if (f.startsWith('p.')) S.p[f.slice(2)] = v;
+  else if (f.startsWith('i.')) I[f.slice(2)] = v;
+  else if (f.startsWith('a.')) A_MODE[f.slice(2)] = v;
+  else if (k === 'raw') A(p[1]).raw = v; else if (k === 'ev') A(p[1]).ev[+p[2]][p[3]] = v;
+  else if (k === 'story') S.story = v; else if (k === 'consent') S.consent = v; else if (k === 'cv') S.cv = v;
+  else if (f.startsWith('r.')) S.r[f.slice(2)] = v;
+  else if (k === 'rtitle' || k === 'rnote') { const sub = R.subs.find(s => s.id === p[1]); SC(sub, p[2]).rec[k === 'rtitle' ? 'title' : 'note'] = v; R.dirty = true; }
+  else if (k === 'o') I.out.groups[+p[1]].items[+p[2]][p[3]] = v;
+  else if (k === 'oa') I.out.groups[+p[1]].items[+p[2]].a[p[3]] = v;
+  else if (k === 'os') I.out.groups[+p[1]].items[+p[2]].sub[+p[3]][p[4]] = v;
+  else if (k === 'osa') I.out.groups[+p[1]].items[+p[2]].sub[+p[3]].a[p[4]] = v;
+});
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if (t.dataset?.actChange === 'role') { setRole(t.value); return; }
+  const k = t.dataset?.file; if (!k || !t.files?.[0]) return;
+  const file = t.files[0]; t.value = '';
+  if (k === 'doc') {
+    I.docName = file.name; busy.doc = true; render();
+    try { I.vacancy = (I.vacancy ? I.vacancy + '\n\n' : '') + (await docText(file)).trim(); toast('Текст вакансии извлечён из файла.'); }
+    catch (err) { toast('Не удалось прочитать файл: ' + err.message); }
+    busy.doc = false; render(); return;
+  }
+  if (k === 'cv') { readCv(file); return; }
+  if (k === 'transcript') I.audioName = file.name;
+  afterAudio(k, file);
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  if (e.target.id === 'newArea') { e.preventDefault(); addArea(); }
+  if (e.target.id === 'a-pass' || e.target.id === 'a-email') { e.preventDefault(); authGo(); }
+});
+function addArea() { const name = $('#newArea')?.value.trim(); if (!name) return toast('Сначала напишите название области.'); S.custom.push({ id: 'area_' + Date.now().toString(36), name, desc: '' }); render(); $('#newArea')?.focus(); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const p = b.dataset.act.split(':'), k = p[0];
+  if (k === 'mic') mic(p[1]);
+  else if (k === 'struct') structure(p[1]);
+  else if (k === 'add') { A(p[1]).ev.push({ situation: '', task: '', action: '', result: '' }); render(); document.getElementById(`situation-${p[1]}-${A(p[1]).ev.length - 1}`)?.focus(); }
+  else if (k === 'del') { A(p[1]).ev.splice(+p[2], 1); render(); }
+  else if (k === 'mot') { S.m[p[1]] = +p[2]; render(); }
+  else if (k === 'rint') { S.r.interest = +p[1]; render(); }
+  else if (k === 'usecv') { if (!S.cv.trim()) toast('Сначала вставьте текст резюме.'); else { S.cvName = ''; busy.cv = true; render(); useCv().finally(() => { busy.cv = false; render(); }); } }
+  else if (k === 'addarea') addArea();
+  else if (k === 'rmarea') { S.custom = S.custom.filter(i => i.id !== p[1]); delete S.a[p[1]]; render(); }
+  else if (k === 'go') go(+p[1]); else if (k === 'next') go(S.step + 1); else if (k === 'back') go(S.step - 1);
+  else if (k === 'submit') submit();
+  else if (k === 'restart') { S = blank(); render(); }
+  else if (k === 'view') { if (rec) stopRec(); view = p[1]; render(); window.scrollTo?.({ top: 0 }); }
+  else if (k === 'page') { R.confirm = null; R.page = p[1]; render(); window.scrollTo?.({ top: 0 }); }
+  else if (k === 'vac') { R.confirm = null; R.page = 'vac'; R.vacId = p[1]; R.vacTab = 'cands'; if (p[1] !== 'MAP') openRole(p[1]); render(); window.scrollTo?.({ top: 0 }); }
+  else if (k === 'vtab') { R.vacTab = p[1]; if (p[1] === 'profile' && I.selRole !== R.vacId) openRole(R.vacId); render(); }
+  else if (k === 'cand') { R.confirm = null; R.page = 'cand'; R.sel = p[1]; render(); window.scrollTo?.({ top: 0 }); }
+  else if (k === 'newvac') { R.confirm = null; R.page = 'newvac'; openRole('new'); render(); window.scrollTo?.({ top: 0 }); }
+  else if (k === 'offer') { I.out.offer = I.out.offer || {}; I.out.offer[p[1]] = I.out.offer[p[1]] === +p[2] ? 0 : +p[2]; render(); }
+  else if (k === 'copytable') { const t = $('#cmpT'); const tsv = [...t.rows].map(r => [...r.cells].map(c => c.textContent.trim()).join('\t')).join('\n'); navigator.clipboard.writeText(tsv).then(() => toast('Таблица скопирована — вставьте в Excel, Notion или Word.'), () => toast('Не удалось скопировать.')); }
+  else if (k === 'score') { const s = R.subs.find(x => x.id === p[1]); if (s) scoreSub(s); }
+  else if (k === 'save') saveSub(curSub());
+  else if (k === 'authgo') authGo();
+  else if (k === 'authmode') { A_MODE.auth = p[1]; A_MODE.msg = ''; render(); }
+  else if (k === 'logout') { sb.auth.signOut(); }
+  else if (k === 'samplerole') addSampleRole();
+  else if (k === 'google') { if (!live()) toast('Вход через Google работает на опубликованном сайте.'); else sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }).then(({ error }) => error && toast(/not enabled|provider/i.test(error.message) ? 'Вход через Google ещё не включён — пока войдите по почте.' : error.message)); }
+  else if (k === 'askdel') askDelete(p[1], p.slice(2).join(':'));
+  else if (k === 'delgo') doDelete();
+  else if (k === 'delcancel') { R.confirm = null; render(); }
+  else if (k === 'toggleopen') toggleOpen(p[1]);
+  else if (k === 'rscore' || k === 'rs' || k === 'reset') {
+    const sub = R.subs.find(s => s.id === p[1]), sc = SC(sub, p[2]);
+    if (k === 'rscore') sc.rec.score = +p[3]; else if (k === 'rs') sc.rec.sub[p[3]] = +p[4]; else sc.rec = { score: 0, title: '', note: '', sub: {} };
+    R.dirty = true; render();
+  }
+  else if (k === 'iscn') { I.scenario = p[1]; render(); }
+  else if (k === 'intake') buildProfile();
+  else if (k === 'fetchurl') fetchUrl();
+  else if (k === 'odel') { I.out.groups[+p[1]].items.splice(+p[2], 1); render(); }
+  else if (k === 'oadd') { I.out.groups[+p[1]].items.push({ id: 'c_' + Date.now().toString(36), name: 'Новый критерий', desc: '', probe: '', a: { '1': '', '3': '', '5': '' } }); render(); }
+  else if (k === 'saverole') saveRole();
+  else if (k === 'copylink') navigator.clipboard.writeText(candLink(p[1] || I.savedId)).then(() => toast('Ссылка скопирована'), () => toast('Выделите ссылку и скопируйте вручную.'));
+  else if (k === 'tryrole') { view = 'candidate'; S = blank(); setRole(p[1]); window.scrollTo?.({ top: 0 }); }
+});
+
+/* ================= Запуск ================= */
+const hot = window.claude?.hot;
+function start(d) {
+  if (d && d.S) S = Object.assign(blank(), d.S);
+  if (d && d.R && !live()) R = Object.assign(R, d.R);
+  if (d && d.I) I = Object.assign(I, d.I);
+  if (d && d.ROLES && !live()) ROLES = d.ROLES;
+  if (d && d.view && !live()) view = d.view;
+  if (S.roleId && !live()) role = S.roleId === 'MAP' ? MAPPING_ROLE : (ROLES.find(r => r.id === S.roleId) || NW_ROLE);
+  hot?.snapshot?.(() => live() ? { S, view } : { S, view, R: { page: R.page, vacId: R.vacId, vacTab: R.vacTab, subs: R.subs, sel: R.sel }, I, ROLES });
+  render();
+}
+async function loadRole() {
+  const q = new URLSearchParams(location.search);
+  if (!live()) { const id = q.get('role'); if (q.get('scenario') === 'mapping' || id === 'MAP') { role = MAPPING_ROLE; S.roleId = 'MAP'; render(); } return; }
+  try {
+    const r = await post({ action: 'role', vacancyId: A_MODE.vid });
+    role = r.role.scenario === 'mapping' ? { ...MAPPING_ROLE, id: r.role.id } : { ...r.role, scenario: 'role' };
+    ROLES = role.scenario === 'mapping' ? [] : [role]; render();
+  } catch (e) { $('#app').innerHTML = `<h2 class="big">Ссылка недействительна</h2><p class="lead">${esc(e.message)}. Попросите рекрутера прислать актуальную ссылку.</p>`; $('#side').innerHTML = ''; }
+}
+async function bootLive() {
+  if (A_MODE.vid) { view = 'candidate'; render(); return loadRole(); }
+  view = 'recruiter'; render();
+  try { await loadScript(SB_JS); } catch (e) { $('#app').innerHTML = '<p class="lead">Не удалось загрузить приложение. Обновите страницу.</p>'; return; }
+  sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+  session = (await sb.auth.getSession()).data.session;
+  sb.auth.onAuthStateChange((ev, s2) => { const was = !!session; session = s2; if (s2 && !was) { R.loaded = false; loadAll(); } if (!s2) { R = { ...R, subs: [], loaded: false, me: null, page: 'home' }; ROLES = []; render(); } });
+  render(); if (session) loadAll();
+}
+if (live()) { R.subs = []; ROLES = []; }
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+if (live()) bootLive(); else loadRole();
+(async () => {
+  if (!window.claude?.use) return;
+  try { sample = await claude.use('sample'); } catch (e) { sample = null; }
+  try {
+    dict = await claude.use('dictation');
+    if (dict) {
+      dict.onFinal(({ text }) => { if (rec?.kind === 'dict') addText(rec.target, text); });
+      dict.onPartial(({ text }) => { if (rec?.kind === 'dict') setProg(rec.target, '… ' + text); });
+      dict.onState(({ state }) => { if (state === 'idle' && rec?.kind === 'dict') { const t = rec.target; rec = null; setProg(t, ''); micUI(); render(); afterSpeech(t); } });
+    }
+  } catch (e) { dict = null; }
+  render();
+})();
+}
+</script>
+</body>
+</html>
